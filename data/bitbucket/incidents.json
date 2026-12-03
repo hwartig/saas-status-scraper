@@ -4,15 +4,15 @@
     "name": "Atlassian Bitbucket",
     "url": "https://bitbucket.status.atlassian.com",
     "time_zone": "Etc/UTC",
-    "updated_at": "2026-12-02T09:04:24.042Z"
+    "updated_at": "2026-12-03T10:46:36.558Z"
   },
   "incidents": [
     {
       "id": "s1l5qlhvlplh",
       "name": "Authentication service degraded.",
-      "status": "resolved",
+      "status": "postmortem",
       "created_at": "2026-11-23T15:19:37.126Z",
-      "updated_at": "2026-11-23T20:44:10.736Z",
+      "updated_at": "2026-12-03T10:46:36.555Z",
       "monitoring_at": "2026-11-23T16:33:17.919Z",
       "resolved_at": "2026-11-23T20:44:04.477Z",
       "impact": "none",
@@ -20,6 +20,19 @@
       "started_at": "2026-11-23T15:19:37.118Z",
       "page_id": "bqlf8qjztdtr",
       "incident_updates": [
+        {
+          "id": "dzt3j5bj58fg",
+          "status": "postmortem",
+          "body": "### Summary\n\nOn November 23, 2026, between 14:23 and 18:20 UTC, Atlassian customers experienced OAuth2-related failures and degraded service across multiple Atlassian Cloud products. A core identity service in the us-east region became unavailable due to a change which resulted in increased load against a dependency. This coincided with an increase in overall incoming request load. This combined load exceeded the allocated capacity for the dependency, resulting in the core identity service becoming unavailable, and products that depend on it experienced OAuth capability failures and timeouts. The incident was detected by automated monitoring and the majority of products recovered by approximately 16:30 UTC, except for Dia, which recovered by 18:20 UTC.\n\n### **IMPACT**\n\nDuring the incident, affected customers experienced OAuth2-specific degradation. Affected products included Bitbucket Cloud and Pipelines, Rovo/MCP, Jira, Forge and Connected Apps, Dia Browser, Confluence, and Trello. Due the distributed nature of the affected identity service, consumers in regions other than us-east may have been impacted, potentially resulting the need to reauthorize.\n\n### **ROOT CAUSE**\n\nThis incident was caused by a change to a core identity service which resulted in increased load against a dependency, coinciding with an increased overall incoming request load. This combined load exceeded the allocated capacity for the dependency, resulting in the core identity service becoming intermittently unavailable. Service was restored through a combination of increased capacity and rollback of the change that generated the increased load.\n\n### **REMEDIAL ACTIONS PLAN & NEXT STEPS**\n\nWe know that outages impact your productivity. Atlassian is prioritizing the following actions to help prevent similar incidents in future:\n\n* **Make the degraded service more resilient under load**\n\n    * Enhance load shedding and request prioritization, so that critical requests are still served when the service is under heavy load.\n    \n* **Strengthen safeguards for changes and capacity**\n\n    * Improve the safeguards around progressive rollout for changes that may increase utilization of upstream dependencies\n    \n\nWe recognize how critical reliable access to Atlassian products is for our customers' productivity, and we apologize to customers who were impacted by this incident.\n\nAtlassian Customer Support",
+          "incident_id": "s1l5qlhvlplh",
+          "created_at": "2026-12-03T10:35:25.803Z",
+          "updated_at": "2026-12-03T10:46:36.553Z",
+          "display_at": null,
+          "affected_components": null,
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
         {
           "id": "lwkhq44cv3r6",
           "status": "resolved",
