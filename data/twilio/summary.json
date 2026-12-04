@@ -4,7 +4,7 @@
     "name": "Twilio",
     "url": "https://status.twilio.com",
     "time_zone": "America/Los_Angeles",
-    "updated_at": "2026-12-04T08:21:47.452-08:00"
+    "updated_at": "2026-12-04T15:25:54.135-08:00"
   },
   "components": [
     {
@@ -85,9 +85,9 @@
     {
       "id": "g2dt752kwqs0",
       "name": "PSTN",
-      "status": "operational",
+      "status": "degraded_performance",
       "created_at": "2016-04-08T13:28:39.348-07:00",
-      "updated_at": "2026-12-03T20:45:26.488-08:00",
+      "updated_at": "2026-12-04T15:10:05.969-08:00",
       "position": 1,
       "description": null,
       "showcase": false,
@@ -145,9 +145,9 @@
     {
       "id": "llgdln3dcs6p",
       "name": "SMS, Europe",
-      "status": "degraded_performance",
+      "status": "operational",
       "created_at": "2019-01-10T08:53:50.789-08:00",
-      "updated_at": "2026-12-04T05:43:30.069-08:00",
+      "updated_at": "2026-12-04T13:47:58.801-08:00",
       "position": 1,
       "description": null,
       "showcase": false,
@@ -490,9 +490,9 @@
     {
       "id": "bnzggd37p61w",
       "name": "Voice, Europe",
-      "status": "operational",
+      "status": "degraded_performance",
       "created_at": "2019-01-10T08:56:37.418-08:00",
-      "updated_at": "2026-12-03T07:13:47.305-08:00",
+      "updated_at": "2026-12-04T13:57:28.108-08:00",
       "position": 2,
       "description": null,
       "showcase": false,
@@ -797,7 +797,7 @@
     {
       "id": "j3s4w3gnsj08",
       "name": "PROGRAMMABLE VOICE US East",
-      "status": "operational",
+      "status": "degraded_performance",
       "created_at": "2015-03-23T13:31:41.890-07:00",
       "updated_at": "2026-12-01T05:14:49.899-08:00",
       "position": 3,
@@ -1905,9 +1905,9 @@
     {
       "id": "42zx9w2kmtvf",
       "name": "SMS, Latin America",
-      "status": "degraded_performance",
+      "status": "operational",
       "created_at": "2019-01-10T08:53:08.618-08:00",
-      "updated_at": "2026-12-04T06:30:40.524-08:00",
+      "updated_at": "2026-12-04T11:47:06.109-08:00",
       "position": 9,
       "description": null,
       "showcase": false,
@@ -3093,7 +3093,7 @@
     {
       "id": "9bs2tb1dnqhl",
       "name": "CARRIER NETWORK Americas",
-      "status": "degraded_performance",
+      "status": "operational",
       "created_at": "2026-12-03T07:26:47.857-08:00",
       "updated_at": "2026-12-03T07:30:07.320-08:00",
       "position": 25,
@@ -4091,26 +4091,292 @@
   ],
   "incidents": [
     {
-      "id": "3zvcs99dx6pg",
-      "name": "SMS Delivery Failures from a Subset of Twilio Long Codes to Telekom Germany",
+      "id": "662d5018vbn2",
+      "name": "Voice Call Modification Errors",
       "status": "identified",
-      "created_at": "2026-12-04T07:57:27.181-08:00",
-      "updated_at": "2026-12-04T08:15:22.313-08:00",
+      "created_at": "2026-12-04T15:10:05.921-08:00",
+      "updated_at": "2026-12-04T15:25:54.113-08:00",
       "monitoring_at": null,
       "resolved_at": null,
       "impact": "minor",
-      "shortlink": "https://stspg.io/0gqfwlwxl9bx",
-      "started_at": "2026-12-04T07:57:27.169-08:00",
+      "shortlink": "https://stspg.io/97xhbf0s3vyf",
+      "started_at": "2026-12-04T15:10:05.910-08:00",
       "page_id": "gpkpyklzq55q",
       "incident_updates": [
         {
-          "id": "vd6kpslzbzxt",
+          "id": "yqcbgh1hvb2n",
           "status": "identified",
-          "body": "Twilio customers may be experiencing SMS delivery failures from a subset of Twilio Long Codes to Telekom network subscribers in Germany. Our team has identified the cause, and is working to resolve the issue. We will provide another update in 1 hour or as soon as more information becomes available.",
-          "incident_id": "3zvcs99dx6pg",
-          "created_at": "2026-12-04T08:15:22.309-08:00",
-          "updated_at": "2026-12-04T08:15:22.309-08:00",
-          "display_at": "2026-12-04T08:15:22.309-08:00",
+          "body": "We have identified an issue where a subset of calls encounter errors when modifying in-progress calls through the REST API. This is affecting call update requests that include TwiML, while other Voice Calls API actions such as creating, fetching, and ending calls are operating normally. Customers may see HTTP 500 responses or timeouts when attempting these call modifications. We will provide another update in 1 hour or as soon as more information becomes available.",
+          "incident_id": "662d5018vbn2",
+          "created_at": "2026-12-04T15:25:54.109-08:00",
+          "updated_at": "2026-12-04T15:25:54.109-08:00",
+          "display_at": "2026-12-04T15:25:54.109-08:00",
+          "affected_components": [
+            {
+              "code": "g2dt752kwqs0",
+              "name": "PROGRAMMABLE VOICE US East - PSTN",
+              "old_status": "degraded_performance",
+              "new_status": "degraded_performance"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
+        {
+          "id": "2v0xwkdq21cc",
+          "status": "investigating",
+          "body": "We are investigating an issue with Programmable Voice. Users may experience errors when modifying voice calls. We will provide another update in 1 hour or as soon as more information becomes available.",
+          "incident_id": "662d5018vbn2",
+          "created_at": "2026-12-04T15:10:06.036-08:00",
+          "updated_at": "2026-12-04T15:10:06.036-08:00",
+          "display_at": "2026-12-04T15:10:06.036-08:00",
+          "affected_components": [
+            {
+              "code": "g2dt752kwqs0",
+              "name": "PROGRAMMABLE VOICE US East - PSTN",
+              "old_status": "operational",
+              "new_status": "degraded_performance"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        }
+      ],
+      "components": [
+        {
+          "id": "g2dt752kwqs0",
+          "name": "PSTN",
+          "status": "degraded_performance",
+          "created_at": "2016-04-08T13:28:39.348-07:00",
+          "updated_at": "2026-12-04T15:10:05.969-08:00",
+          "position": 1,
+          "description": null,
+          "showcase": false,
+          "start_date": null,
+          "group_id": "j3s4w3gnsj08",
+          "page_id": "gpkpyklzq55q",
+          "group": false,
+          "only_show_if_degraded": false
+        }
+      ],
+      "reminder_intervals": null
+    },
+    {
+      "id": "sxlg5n9zm5n4",
+      "name": "Voice Call Failures Between a Subset of Twilio Phone Numbers and Multiple Networks in Romania",
+      "status": "identified",
+      "created_at": "2026-12-04T13:57:28.057-08:00",
+      "updated_at": "2026-12-04T15:24:08.054-08:00",
+      "monitoring_at": null,
+      "resolved_at": null,
+      "impact": "minor",
+      "shortlink": "https://stspg.io/zc4pqvvgk91v",
+      "started_at": "2026-12-04T13:57:28.047-08:00",
+      "page_id": "gpkpyklzq55q",
+      "incident_updates": [
+        {
+          "id": "tdzcq7mlgr8d",
+          "status": "identified",
+          "body": "Twilio customers may be experiencing voice call failures between a subset of Twilio Phone Numbers and network subscribers on multiple networks in Romania. Our team has identified the cause, and is working to resolve the issue. We will provide another update in 1 hour or as soon as more information becomes available.",
+          "incident_id": "sxlg5n9zm5n4",
+          "created_at": "2026-12-04T15:24:08.051-08:00",
+          "updated_at": "2026-12-04T15:24:08.051-08:00",
+          "display_at": "2026-12-04T15:24:08.051-08:00",
+          "affected_components": [
+            {
+              "code": "bnzggd37p61w",
+              "name": "CARRIER NETWORK Europe - Voice, Europe",
+              "old_status": "degraded_performance",
+              "new_status": "degraded_performance"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
+        {
+          "id": "2wyxp8q9hpm5",
+          "status": "identified",
+          "body": "Twilio customers may be experiencing voice call failures from a subset of Twilio Phone Numbers to network subscribers in Romania. Our team has identified the cause, and is working to resolve the issue. We will provide another update in 2 hours or as soon as more information becomes available.",
+          "incident_id": "sxlg5n9zm5n4",
+          "created_at": "2026-12-04T15:08:48.110-08:00",
+          "updated_at": "2026-12-04T15:08:48.110-08:00",
+          "display_at": "2026-12-04T15:08:48.110-08:00",
+          "affected_components": [
+            {
+              "code": "bnzggd37p61w",
+              "name": "CARRIER NETWORK Europe - Voice, Europe",
+              "old_status": "degraded_performance",
+              "new_status": "degraded_performance"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
+        {
+          "id": "ychw6w5zw638",
+          "status": "identified",
+          "body": "Twilio customers may be experiencing voice call failures from a subset of Twilio Phone Numbers to network subscribers in Romania. Our team has identified the cause, and is working to resolve the issue. We will provide another update in 49 minutes or as soon as more information becomes available.",
+          "incident_id": "sxlg5n9zm5n4",
+          "created_at": "2026-12-04T14:18:32.597-08:00",
+          "updated_at": "2026-12-04T14:18:32.597-08:00",
+          "display_at": "2026-12-04T14:18:32.597-08:00",
+          "affected_components": [
+            {
+              "code": "bnzggd37p61w",
+              "name": "CARRIER NETWORK Europe - Voice, Europe",
+              "old_status": "degraded_performance",
+              "new_status": "degraded_performance"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
+        {
+          "id": "f87klhkhsvzb",
+          "status": "identified",
+          "body": "Twilio customers may be experiencing voice call failures from a subset of Twilio Mobile Numbers to network subscribers in Romania. Our team has identified the cause, and is working to resolve the issue. We will provide another update in 1 hour or as soon as more information becomes available.",
+          "incident_id": "sxlg5n9zm5n4",
+          "created_at": "2026-12-04T14:07:26.034-08:00",
+          "updated_at": "2026-12-04T14:07:26.034-08:00",
+          "display_at": "2026-12-04T14:07:26.034-08:00",
+          "affected_components": [
+            {
+              "code": "bnzggd37p61w",
+              "name": "CARRIER NETWORK Europe - Voice, Europe",
+              "old_status": "degraded_performance",
+              "new_status": "degraded_performance"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
+        {
+          "id": "fzwhs6dvf4wj",
+          "status": "investigating",
+          "body": "Twilio customers may be experiencing voice call failures from a subset of Twilio Mobile Numbers to network subscribers in Romania. Our team is actively investigating this issue. We will provide another update in 1 hour or as soon as more information becomes available.",
+          "incident_id": "sxlg5n9zm5n4",
+          "created_at": "2026-12-04T13:57:28.180-08:00",
+          "updated_at": "2026-12-04T13:57:28.180-08:00",
+          "display_at": "2026-12-04T13:57:28.180-08:00",
+          "affected_components": [
+            {
+              "code": "bnzggd37p61w",
+              "name": "CARRIER NETWORK Europe - Voice, Europe",
+              "old_status": "operational",
+              "new_status": "degraded_performance"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        }
+      ],
+      "components": [
+        {
+          "id": "bnzggd37p61w",
+          "name": "Voice, Europe",
+          "status": "degraded_performance",
+          "created_at": "2019-01-10T08:56:37.418-08:00",
+          "updated_at": "2026-12-04T13:57:28.108-08:00",
+          "position": 2,
+          "description": null,
+          "showcase": false,
+          "start_date": null,
+          "group_id": "qdpnvtsvp2kp",
+          "page_id": "gpkpyklzq55q",
+          "group": false,
+          "only_show_if_degraded": false
+        }
+      ],
+      "reminder_intervals": null
+    },
+    {
+      "id": "v01wg42xzlds",
+      "name": "SMS Delivery Delays from Twilio to Lebara France",
+      "status": "monitoring",
+      "created_at": "2026-12-04T02:42:30.485-08:00",
+      "updated_at": "2026-12-04T13:47:58.878-08:00",
+      "monitoring_at": "2026-12-04T13:47:58.854-08:00",
+      "resolved_at": null,
+      "impact": "minor",
+      "shortlink": "https://stspg.io/3xfd1mpn58h1",
+      "started_at": "2026-12-04T02:42:30.476-08:00",
+      "page_id": "gpkpyklzq55q",
+      "incident_updates": [
+        {
+          "id": "rfm9lqft3rv6",
+          "status": "monitoring",
+          "body": "We have observed a recovery in SMS delivery from Twilio to Lebara network subscribers in France and are monitoring service stability. We will provide another update in 2 hours or as soon as more information becomes available.",
+          "incident_id": "v01wg42xzlds",
+          "created_at": "2026-12-04T13:47:58.854-08:00",
+          "updated_at": "2026-12-04T13:47:58.854-08:00",
+          "display_at": "2026-12-04T13:47:58.854-08:00",
+          "affected_components": [
+            {
+              "code": "llgdln3dcs6p",
+              "name": "CARRIER NETWORK Europe - SMS, Europe",
+              "old_status": "degraded_performance",
+              "new_status": "operational"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
+        {
+          "id": "gw0mlmb042rn",
+          "status": "investigating",
+          "body": "Twilio customers may be experiencing SMS delivery delays from Twilio to Lebara network subscribers in France. Our team is actively investigating this issue. We will provide another update in 8 hours or as soon as more information becomes available.",
+          "incident_id": "v01wg42xzlds",
+          "created_at": "2026-12-04T09:52:24.911-08:00",
+          "updated_at": "2026-12-04T09:52:24.911-08:00",
+          "display_at": "2026-12-04T09:52:24.911-08:00",
+          "affected_components": [
+            {
+              "code": "llgdln3dcs6p",
+              "name": "CARRIER NETWORK Europe - SMS, Europe",
+              "old_status": "operational",
+              "new_status": "degraded_performance"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
+        {
+          "id": "jlq2k25rj0c5",
+          "status": "investigating",
+          "body": "Twilio customers may be experiencing SMS delivery delays from Twilio to Lebara network subscribers in France. Our team is actively investigating this issue. We will provide another update in 4 hours or as soon as more information becomes available.",
+          "incident_id": "v01wg42xzlds",
+          "created_at": "2026-12-04T05:43:30.146-08:00",
+          "updated_at": "2026-12-04T05:43:30.146-08:00",
+          "display_at": "2026-12-04T05:43:30.146-08:00",
+          "affected_components": [
+            {
+              "code": "llgdln3dcs6p",
+              "name": "CARRIER NETWORK Europe - SMS, Europe",
+              "old_status": "operational",
+              "new_status": "degraded_performance"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
+        {
+          "id": "3v35nls5kfw7",
+          "status": "investigating",
+          "body": "Twilio customers may be experiencing SMS delivery delays from Twilio to Lebara network subscribers in France. Our team is actively investigating this issue. We will provide another update in 2 hours or as soon as more information becomes available.",
+          "incident_id": "v01wg42xzlds",
+          "created_at": "2026-12-04T03:42:54.122-08:00",
+          "updated_at": "2026-12-04T03:42:54.122-08:00",
+          "display_at": "2026-12-04T03:42:54.122-08:00",
           "affected_components": [
             {
               "code": "llgdln3dcs6p",
@@ -4124,18 +4390,18 @@
           "tweet_id": null
         },
         {
-          "id": "8b07wxmpsfr4",
+          "id": "bvz1wjxknn7h",
           "status": "investigating",
-          "body": "Twilio customers may be experiencing SMS delivery failures from a subset of Twilio Long Codes to Telekom network subscribers in Germany. Our team is actively investigating this issue. We will provide another update in 1 hour or as soon as more information becomes available.",
-          "incident_id": "3zvcs99dx6pg",
-          "created_at": "2026-12-04T07:57:27.251-08:00",
-          "updated_at": "2026-12-04T07:57:27.251-08:00",
-          "display_at": "2026-12-04T07:57:27.251-08:00",
+          "body": "Twilio customers may be experiencing SMS delivery delays from Twilio to Lebara network subscribers in France. Our team is actively investigating this issue. We will provide another update in 1 hour or as soon as more information becomes available.",
+          "incident_id": "v01wg42xzlds",
+          "created_at": "2026-12-04T02:42:30.641-08:00",
+          "updated_at": "2026-12-04T02:42:30.641-08:00",
+          "display_at": "2026-12-04T02:42:30.641-08:00",
           "affected_components": [
             {
               "code": "llgdln3dcs6p",
               "name": "CARRIER NETWORK Europe - SMS, Europe",
-              "old_status": "degraded_performance",
+              "old_status": "operational",
               "new_status": "degraded_performance"
             }
           ],
@@ -4148,9 +4414,162 @@
         {
           "id": "llgdln3dcs6p",
           "name": "SMS, Europe",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2019-01-10T08:53:50.789-08:00",
-          "updated_at": "2026-12-04T05:43:30.069-08:00",
+          "updated_at": "2026-12-04T13:47:58.801-08:00",
+          "position": 1,
+          "description": null,
+          "showcase": false,
+          "start_date": null,
+          "group_id": "qdpnvtsvp2kp",
+          "page_id": "gpkpyklzq55q",
+          "group": false,
+          "only_show_if_degraded": false
+        }
+      ],
+      "reminder_intervals": null
+    },
+    {
+      "id": "yj5rhgrbppbq",
+      "name": "SMS Delivery Failures from a Subset of Twilio Long Codes to Bouygues Telecom France",
+      "status": "identified",
+      "created_at": "2026-12-04T05:40:18.063-08:00",
+      "updated_at": "2026-12-04T12:53:10.379-08:00",
+      "monitoring_at": null,
+      "resolved_at": null,
+      "impact": "minor",
+      "shortlink": "https://stspg.io/jl4kw0ykdndh",
+      "started_at": "2026-12-04T05:40:18.043-08:00",
+      "page_id": "gpkpyklzq55q",
+      "incident_updates": [
+        {
+          "id": "09vw6fmhsvvr",
+          "status": "identified",
+          "body": "Twilio customers may be experiencing SMS delivery failures from a subset of Twilio Long Codes to Bouygues Telecom network subscribers in France. Our team has identified the cause, and is working to resolve the issue. We will provide another update in 8 hours or as soon as more information becomes available.",
+          "incident_id": "yj5rhgrbppbq",
+          "created_at": "2026-12-04T12:53:10.376-08:00",
+          "updated_at": "2026-12-04T12:53:10.376-08:00",
+          "display_at": "2026-12-04T12:53:10.376-08:00",
+          "affected_components": [
+            {
+              "code": "llgdln3dcs6p",
+              "name": "CARRIER NETWORK Europe - SMS, Europe",
+              "old_status": "operational",
+              "new_status": "degraded_performance"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
+        {
+          "id": "f2w54mnsr187",
+          "status": "identified",
+          "body": "Twilio customers may be experiencing SMS delivery failures from a subset of Twilio Long Codes to Bouygues Telecom network subscribers in France. Our team has identified the cause, and is working to resolve the issue. We will provide another update in 4 hours or as soon as more information becomes available.",
+          "incident_id": "yj5rhgrbppbq",
+          "created_at": "2026-12-04T08:52:07.682-08:00",
+          "updated_at": "2026-12-04T08:52:07.682-08:00",
+          "display_at": "2026-12-04T08:52:07.682-08:00",
+          "affected_components": [
+            {
+              "code": "llgdln3dcs6p",
+              "name": "CARRIER NETWORK Europe - SMS, Europe",
+              "old_status": "degraded_performance",
+              "new_status": "degraded_performance"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
+        {
+          "id": "6m0lp7sbr3q8",
+          "status": "identified",
+          "body": "Twilio customers may be experiencing SMS delivery failures from a subset of Twilio Long Codes to Bouygues Telecom network subscribers in France. Our team has identified the cause, and is working to resolve the issue. We will provide another update in 1 hour, 13 minutes or as soon as more information becomes available.",
+          "incident_id": "yj5rhgrbppbq",
+          "created_at": "2026-12-04T07:38:20.869-08:00",
+          "updated_at": "2026-12-04T07:38:20.869-08:00",
+          "display_at": "2026-12-04T07:38:20.869-08:00",
+          "affected_components": [
+            {
+              "code": "llgdln3dcs6p",
+              "name": "CARRIER NETWORK Europe - SMS, Europe",
+              "old_status": "degraded_performance",
+              "new_status": "degraded_performance"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
+        {
+          "id": "ftmzz4v4sqqc",
+          "status": "identified",
+          "body": "Twilio customers may be experiencing SMS delivery failures from Twilio Long Codes to Bouygues Telecom network subscribers in France. Our team has identified the cause, and is working to resolve the issue. We will provide another update in 2 hours or as soon as more information becomes available.",
+          "incident_id": "yj5rhgrbppbq",
+          "created_at": "2026-12-04T06:50:21.840-08:00",
+          "updated_at": "2026-12-04T06:50:21.840-08:00",
+          "display_at": "2026-12-04T06:50:21.840-08:00",
+          "affected_components": [
+            {
+              "code": "llgdln3dcs6p",
+              "name": "CARRIER NETWORK Europe - SMS, Europe",
+              "old_status": "degraded_performance",
+              "new_status": "degraded_performance"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
+        {
+          "id": "m7tvbp9vwpt2",
+          "status": "identified",
+          "body": "Twilio customers may be experiencing SMS delivery failures from Twilio Long Codes to Bouygues Telecom network subscribers in France. Our team has identified the cause, and is working to resolve the issue. We will provide another update in 1 hour or as soon as more information becomes available.",
+          "incident_id": "yj5rhgrbppbq",
+          "created_at": "2026-12-04T05:49:05.078-08:00",
+          "updated_at": "2026-12-04T05:49:05.078-08:00",
+          "display_at": "2026-12-04T05:49:05.078-08:00",
+          "affected_components": [
+            {
+              "code": "llgdln3dcs6p",
+              "name": "CARRIER NETWORK Europe - SMS, Europe",
+              "old_status": "degraded_performance",
+              "new_status": "degraded_performance"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
+        {
+          "id": "7d4cn4mn31wy",
+          "status": "investigating",
+          "body": "Twilio customers may be experiencing SMS delivery failures from Twilio Long Codes to Bouygues Telecom network subscribers in France. Our team is actively investigating this issue. We will provide another update in 1 hour or as soon as more information becomes available.",
+          "incident_id": "yj5rhgrbppbq",
+          "created_at": "2026-12-04T05:40:18.337-08:00",
+          "updated_at": "2026-12-04T05:40:18.337-08:00",
+          "display_at": "2026-12-04T05:40:18.337-08:00",
+          "affected_components": [
+            {
+              "code": "llgdln3dcs6p",
+              "name": "CARRIER NETWORK Europe - SMS, Europe",
+              "old_status": "operational",
+              "new_status": "degraded_performance"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        }
+      ],
+      "components": [
+        {
+          "id": "llgdln3dcs6p",
+          "name": "SMS, Europe",
+          "status": "operational",
+          "created_at": "2019-01-10T08:53:50.789-08:00",
+          "updated_at": "2026-12-04T13:47:58.801-08:00",
           "position": 1,
           "description": null,
           "showcase": false,
@@ -4165,10 +4584,10 @@
     },
     {
       "id": "8mbm0yphhrq3",
-      "name": "Voice Call Post Dial Delay from Twilio Phone Numbers to SingTel Singapore",
+      "name": "Voice Call Post Dial Delay from Twilio Phone Numbers to Singapore",
       "status": "identified",
       "created_at": "2026-12-04T00:07:50.901-08:00",
-      "updated_at": "2026-12-04T07:45:39.610-08:00",
+      "updated_at": "2026-12-04T11:46:10.747-08:00",
       "monitoring_at": null,
       "resolved_at": null,
       "impact": "minor",
@@ -4176,6 +4595,26 @@
       "started_at": "2026-12-04T00:07:50.890-08:00",
       "page_id": "gpkpyklzq55q",
       "incident_updates": [
+        {
+          "id": "60t7mmt298z9",
+          "status": "identified",
+          "body": "Twilio customers may be experiencing voice call post dial delay from Twilio Phone Numbers to network subscribers in Singapore. Our team has identified the cause, and is working to resolve the issue. We will provide another update in 8 hours or as soon as more information becomes available.",
+          "incident_id": "8mbm0yphhrq3",
+          "created_at": "2026-12-04T11:46:10.745-08:00",
+          "updated_at": "2026-12-04T11:46:10.745-08:00",
+          "display_at": "2026-12-04T11:46:10.745-08:00",
+          "affected_components": [
+            {
+              "code": "50pr269zqrwj",
+              "name": "CARRIER NETWORK APAC - Voice, APAC",
+              "old_status": "degraded_performance",
+              "new_status": "degraded_performance"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
         {
           "id": "8zl5ll33s82s",
           "status": "identified",
@@ -4329,285 +4768,6 @@
           "showcase": false,
           "start_date": null,
           "group_id": "nlc5d22hpy7z",
-          "page_id": "gpkpyklzq55q",
-          "group": false,
-          "only_show_if_degraded": false
-        }
-      ],
-      "reminder_intervals": null
-    },
-    {
-      "id": "yj5rhgrbppbq",
-      "name": "SMS Delivery Failures from a Subset of Twilio Long Codes to Bouygues Telecom France",
-      "status": "identified",
-      "created_at": "2026-12-04T05:40:18.063-08:00",
-      "updated_at": "2026-12-04T07:38:20.872-08:00",
-      "monitoring_at": null,
-      "resolved_at": null,
-      "impact": "minor",
-      "shortlink": "https://stspg.io/jl4kw0ykdndh",
-      "started_at": "2026-12-04T05:40:18.043-08:00",
-      "page_id": "gpkpyklzq55q",
-      "incident_updates": [
-        {
-          "id": "6m0lp7sbr3q8",
-          "status": "identified",
-          "body": "Twilio customers may be experiencing SMS delivery failures from a subset of Twilio Long Codes to Bouygues Telecom network subscribers in France. Our team has identified the cause, and is working to resolve the issue. We will provide another update in 1 hour, 13 minutes or as soon as more information becomes available.",
-          "incident_id": "yj5rhgrbppbq",
-          "created_at": "2026-12-04T07:38:20.869-08:00",
-          "updated_at": "2026-12-04T07:38:20.869-08:00",
-          "display_at": "2026-12-04T07:38:20.869-08:00",
-          "affected_components": [
-            {
-              "code": "llgdln3dcs6p",
-              "name": "CARRIER NETWORK Europe - SMS, Europe",
-              "old_status": "degraded_performance",
-              "new_status": "degraded_performance"
-            }
-          ],
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "ftmzz4v4sqqc",
-          "status": "identified",
-          "body": "Twilio customers may be experiencing SMS delivery failures from Twilio Long Codes to Bouygues Telecom network subscribers in France. Our team has identified the cause, and is working to resolve the issue. We will provide another update in 2 hours or as soon as more information becomes available.",
-          "incident_id": "yj5rhgrbppbq",
-          "created_at": "2026-12-04T06:50:21.840-08:00",
-          "updated_at": "2026-12-04T06:50:21.840-08:00",
-          "display_at": "2026-12-04T06:50:21.840-08:00",
-          "affected_components": [
-            {
-              "code": "llgdln3dcs6p",
-              "name": "CARRIER NETWORK Europe - SMS, Europe",
-              "old_status": "degraded_performance",
-              "new_status": "degraded_performance"
-            }
-          ],
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "m7tvbp9vwpt2",
-          "status": "identified",
-          "body": "Twilio customers may be experiencing SMS delivery failures from Twilio Long Codes to Bouygues Telecom network subscribers in France. Our team has identified the cause, and is working to resolve the issue. We will provide another update in 1 hour or as soon as more information becomes available.",
-          "incident_id": "yj5rhgrbppbq",
-          "created_at": "2026-12-04T05:49:05.078-08:00",
-          "updated_at": "2026-12-04T05:49:05.078-08:00",
-          "display_at": "2026-12-04T05:49:05.078-08:00",
-          "affected_components": [
-            {
-              "code": "llgdln3dcs6p",
-              "name": "CARRIER NETWORK Europe - SMS, Europe",
-              "old_status": "degraded_performance",
-              "new_status": "degraded_performance"
-            }
-          ],
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "7d4cn4mn31wy",
-          "status": "investigating",
-          "body": "Twilio customers may be experiencing SMS delivery failures from Twilio Long Codes to Bouygues Telecom network subscribers in France. Our team is actively investigating this issue. We will provide another update in 1 hour or as soon as more information becomes available.",
-          "incident_id": "yj5rhgrbppbq",
-          "created_at": "2026-12-04T05:40:18.337-08:00",
-          "updated_at": "2026-12-04T05:40:18.337-08:00",
-          "display_at": "2026-12-04T05:40:18.337-08:00",
-          "affected_components": [
-            {
-              "code": "llgdln3dcs6p",
-              "name": "CARRIER NETWORK Europe - SMS, Europe",
-              "old_status": "operational",
-              "new_status": "degraded_performance"
-            }
-          ],
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        }
-      ],
-      "components": [
-        {
-          "id": "llgdln3dcs6p",
-          "name": "SMS, Europe",
-          "status": "degraded_performance",
-          "created_at": "2019-01-10T08:53:50.789-08:00",
-          "updated_at": "2026-12-04T05:43:30.069-08:00",
-          "position": 1,
-          "description": null,
-          "showcase": false,
-          "start_date": null,
-          "group_id": "qdpnvtsvp2kp",
-          "page_id": "gpkpyklzq55q",
-          "group": false,
-          "only_show_if_degraded": false
-        }
-      ],
-      "reminder_intervals": null
-    },
-    {
-      "id": "83bjmhsq2yj4",
-      "name": "SMS Delivery Delays from Twilio to Telefonica Peru",
-      "status": "investigating",
-      "created_at": "2026-12-04T06:30:40.469-08:00",
-      "updated_at": "2026-12-04T07:32:55.291-08:00",
-      "monitoring_at": null,
-      "resolved_at": null,
-      "impact": "minor",
-      "shortlink": "https://stspg.io/32l2pd73fvbx",
-      "started_at": "2026-12-04T06:30:40.459-08:00",
-      "page_id": "gpkpyklzq55q",
-      "incident_updates": [
-        {
-          "id": "lfst7btndt72",
-          "status": "investigating",
-          "body": "Twilio customers may be experiencing SMS delivery delays from Twilio to Telefonica network subscribers in Peru. Our team is actively investigating this issue. We will provide another update in 2 hours or as soon as more information becomes available.",
-          "incident_id": "83bjmhsq2yj4",
-          "created_at": "2026-12-04T07:32:55.289-08:00",
-          "updated_at": "2026-12-04T07:32:55.289-08:00",
-          "display_at": "2026-12-04T07:32:55.289-08:00",
-          "affected_components": [
-            {
-              "code": "42zx9w2kmtvf",
-              "name": "CARRIER NETWORK Americas - SMS, Latin America",
-              "old_status": "degraded_performance",
-              "new_status": "degraded_performance"
-            }
-          ],
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "bkz6ml6p38t0",
-          "status": "investigating",
-          "body": "Twilio customers may be experiencing SMS delivery delays from Twilio to Telefonica network subscribers in Peru. Our team is actively investigating this issue. We will provide another update in 1 hour or as soon as more information becomes available.",
-          "incident_id": "83bjmhsq2yj4",
-          "created_at": "2026-12-04T06:30:40.623-08:00",
-          "updated_at": "2026-12-04T06:30:40.623-08:00",
-          "display_at": "2026-12-04T06:30:40.623-08:00",
-          "affected_components": [
-            {
-              "code": "42zx9w2kmtvf",
-              "name": "CARRIER NETWORK Americas - SMS, Latin America",
-              "old_status": "operational",
-              "new_status": "degraded_performance"
-            }
-          ],
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        }
-      ],
-      "components": [
-        {
-          "id": "42zx9w2kmtvf",
-          "name": "SMS, Latin America",
-          "status": "degraded_performance",
-          "created_at": "2019-01-10T08:53:08.618-08:00",
-          "updated_at": "2026-12-04T06:30:40.524-08:00",
-          "position": 9,
-          "description": null,
-          "showcase": false,
-          "start_date": null,
-          "group_id": "9bs2tb1dnqhl",
-          "page_id": "gpkpyklzq55q",
-          "group": false,
-          "only_show_if_degraded": false
-        }
-      ],
-      "reminder_intervals": null
-    },
-    {
-      "id": "v01wg42xzlds",
-      "name": "SMS Delivery Delays from Twilio to Lebara France",
-      "status": "investigating",
-      "created_at": "2026-12-04T02:42:30.485-08:00",
-      "updated_at": "2026-12-04T05:43:30.148-08:00",
-      "monitoring_at": null,
-      "resolved_at": null,
-      "impact": "minor",
-      "shortlink": "https://stspg.io/3xfd1mpn58h1",
-      "started_at": "2026-12-04T02:42:30.476-08:00",
-      "page_id": "gpkpyklzq55q",
-      "incident_updates": [
-        {
-          "id": "jlq2k25rj0c5",
-          "status": "investigating",
-          "body": "Twilio customers may be experiencing SMS delivery delays from Twilio to Lebara network subscribers in France. Our team is actively investigating this issue. We will provide another update in 4 hours or as soon as more information becomes available.",
-          "incident_id": "v01wg42xzlds",
-          "created_at": "2026-12-04T05:43:30.146-08:00",
-          "updated_at": "2026-12-04T05:43:30.146-08:00",
-          "display_at": "2026-12-04T05:43:30.146-08:00",
-          "affected_components": [
-            {
-              "code": "llgdln3dcs6p",
-              "name": "CARRIER NETWORK Europe - SMS, Europe",
-              "old_status": "operational",
-              "new_status": "degraded_performance"
-            }
-          ],
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "3v35nls5kfw7",
-          "status": "investigating",
-          "body": "Twilio customers may be experiencing SMS delivery delays from Twilio to Lebara network subscribers in France. Our team is actively investigating this issue. We will provide another update in 2 hours or as soon as more information becomes available.",
-          "incident_id": "v01wg42xzlds",
-          "created_at": "2026-12-04T03:42:54.122-08:00",
-          "updated_at": "2026-12-04T03:42:54.122-08:00",
-          "display_at": "2026-12-04T03:42:54.122-08:00",
-          "affected_components": [
-            {
-              "code": "llgdln3dcs6p",
-              "name": "CARRIER NETWORK Europe - SMS, Europe",
-              "old_status": "degraded_performance",
-              "new_status": "degraded_performance"
-            }
-          ],
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "bvz1wjxknn7h",
-          "status": "investigating",
-          "body": "Twilio customers may be experiencing SMS delivery delays from Twilio to Lebara network subscribers in France. Our team is actively investigating this issue. We will provide another update in 1 hour or as soon as more information becomes available.",
-          "incident_id": "v01wg42xzlds",
-          "created_at": "2026-12-04T02:42:30.641-08:00",
-          "updated_at": "2026-12-04T02:42:30.641-08:00",
-          "display_at": "2026-12-04T02:42:30.641-08:00",
-          "affected_components": [
-            {
-              "code": "llgdln3dcs6p",
-              "name": "CARRIER NETWORK Europe - SMS, Europe",
-              "old_status": "operational",
-              "new_status": "degraded_performance"
-            }
-          ],
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        }
-      ],
-      "components": [
-        {
-          "id": "llgdln3dcs6p",
-          "name": "SMS, Europe",
-          "status": "degraded_performance",
-          "created_at": "2019-01-10T08:53:50.789-08:00",
-          "updated_at": "2026-12-04T05:43:30.069-08:00",
-          "position": 1,
-          "description": null,
-          "showcase": false,
-          "start_date": null,
-          "group_id": "qdpnvtsvp2kp",
           "page_id": "gpkpyklzq55q",
           "group": false,
           "only_show_if_degraded": false
@@ -4808,9 +4968,9 @@
         {
           "id": "llgdln3dcs6p",
           "name": "SMS, Europe",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2019-01-10T08:53:50.789-08:00",
-          "updated_at": "2026-12-04T05:43:30.069-08:00",
+          "updated_at": "2026-12-04T13:47:58.801-08:00",
           "position": 1,
           "description": null,
           "showcase": false,
@@ -5195,9 +5355,9 @@
         {
           "id": "llgdln3dcs6p",
           "name": "SMS, Europe",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2019-01-10T08:53:50.789-08:00",
-          "updated_at": "2026-12-04T05:43:30.069-08:00",
+          "updated_at": "2026-12-04T13:47:58.801-08:00",
           "position": 1,
           "description": null,
           "showcase": false,
@@ -5249,9 +5409,9 @@
         {
           "id": "llgdln3dcs6p",
           "name": "SMS, Europe",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2019-01-10T08:53:50.789-08:00",
-          "updated_at": "2026-12-04T05:43:30.069-08:00",
+          "updated_at": "2026-12-04T13:47:58.801-08:00",
           "position": 1,
           "description": null,
           "showcase": false,
@@ -5303,9 +5463,9 @@
         {
           "id": "llgdln3dcs6p",
           "name": "SMS, Europe",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2019-01-10T08:53:50.789-08:00",
-          "updated_at": "2026-12-04T05:43:30.069-08:00",
+          "updated_at": "2026-12-04T13:47:58.801-08:00",
           "position": 1,
           "description": null,
           "showcase": false,
@@ -5977,9 +6137,9 @@
         {
           "id": "llgdln3dcs6p",
           "name": "SMS, Europe",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2019-01-10T08:53:50.789-08:00",
-          "updated_at": "2026-12-04T05:43:30.069-08:00",
+          "updated_at": "2026-12-04T13:47:58.801-08:00",
           "position": 1,
           "description": null,
           "showcase": false,
@@ -6699,6 +6859,102 @@
       "scheduled_until": "2026-12-09T23:00:00.000-08:00"
     },
     {
+      "id": "p5qnl3fwz49n",
+      "name": "United Kingdom Account Security Carrier Partner Maintenance - EE",
+      "status": "scheduled",
+      "created_at": "2026-12-04T13:22:20.542-08:00",
+      "updated_at": "2026-12-04T13:22:20.607-08:00",
+      "monitoring_at": null,
+      "resolved_at": null,
+      "impact": "maintenance",
+      "shortlink": "https://stspg.io/rd81wrjvpmym",
+      "started_at": "2026-12-04T13:22:20.534-08:00",
+      "page_id": "gpkpyklzq55q",
+      "incident_updates": [
+        {
+          "id": "vsk99tw2gllb",
+          "status": "scheduled",
+          "body": "<p>Our carrier partner EE United Kingdom is conducting a planned maintenance from 11 December 2026 at 14:30 PST until 11 December 2026 at 21:00 PST. During the maintenance window, there could be intermittent API request failures for EE United Kingdom customers.<br><br>Impacted Products: Verify Silent Network Auth, Lookup Identity Match, Lookup SIM Swap,  Legacy Identity MatchAndAttributes</p>",
+          "incident_id": "p5qnl3fwz49n",
+          "created_at": "2026-12-04T13:22:20.605-08:00",
+          "updated_at": "2026-12-04T13:22:20.605-08:00",
+          "display_at": "2026-12-04T13:22:20.605-08:00",
+          "affected_components": [
+            {
+              "code": "trrz5ztt7pl8",
+              "name": "CARRIER NETWORK - Verify Silent Network Auth",
+              "old_status": "operational",
+              "new_status": "operational"
+            },
+            {
+              "code": "fsxs9n9yf4m7",
+              "name": "CARRIER NETWORK - Lookup Identity Match",
+              "old_status": "operational",
+              "new_status": "operational"
+            },
+            {
+              "code": "q0hp6vfr4vvh",
+              "name": "CARRIER NETWORK - Lookup SIM Swap",
+              "old_status": "operational",
+              "new_status": "operational"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        }
+      ],
+      "components": [
+        {
+          "id": "trrz5ztt7pl8",
+          "name": "Verify Silent Network Auth",
+          "status": "operational",
+          "created_at": "2022-12-06T16:20:09.238-08:00",
+          "updated_at": "2026-12-02T08:38:36.921-08:00",
+          "position": 17,
+          "description": null,
+          "showcase": false,
+          "start_date": "2022-12-06",
+          "group_id": "j8hlnyphbbs0",
+          "page_id": "gpkpyklzq55q",
+          "group": false,
+          "only_show_if_degraded": false
+        },
+        {
+          "id": "fsxs9n9yf4m7",
+          "name": "Lookup Identity Match",
+          "status": "operational",
+          "created_at": "2022-12-06T16:21:46.337-08:00",
+          "updated_at": "2026-12-02T08:38:36.932-08:00",
+          "position": 18,
+          "description": null,
+          "showcase": false,
+          "start_date": "2022-12-06",
+          "group_id": "j8hlnyphbbs0",
+          "page_id": "gpkpyklzq55q",
+          "group": false,
+          "only_show_if_degraded": false
+        },
+        {
+          "id": "q0hp6vfr4vvh",
+          "name": "Lookup SIM Swap",
+          "status": "operational",
+          "created_at": "2022-12-06T16:22:32.133-08:00",
+          "updated_at": "2026-12-02T08:38:36.966-08:00",
+          "position": 21,
+          "description": null,
+          "showcase": false,
+          "start_date": "2022-12-06",
+          "group_id": "j8hlnyphbbs0",
+          "page_id": "gpkpyklzq55q",
+          "group": false,
+          "only_show_if_degraded": false
+        }
+      ],
+      "scheduled_for": "2026-12-11T14:30:00.000-08:00",
+      "scheduled_until": "2026-12-11T21:00:00.000-08:00"
+    },
+    {
       "id": "hntkvcbpjl4c",
       "name": "Hong Kong SMS Carrier Partner Maintenance",
       "status": "scheduled",
@@ -6790,9 +7046,9 @@
         {
           "id": "llgdln3dcs6p",
           "name": "SMS, Europe",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2019-01-10T08:53:50.789-08:00",
-          "updated_at": "2026-12-04T05:43:30.069-08:00",
+          "updated_at": "2026-12-04T13:47:58.801-08:00",
           "position": 1,
           "description": null,
           "showcase": false,
@@ -6952,9 +7208,9 @@
         {
           "id": "llgdln3dcs6p",
           "name": "SMS, Europe",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2019-01-10T08:53:50.789-08:00",
-          "updated_at": "2026-12-04T05:43:30.069-08:00",
+          "updated_at": "2026-12-04T13:47:58.801-08:00",
           "position": 1,
           "description": null,
           "showcase": false,
@@ -7474,9 +7730,9 @@
         {
           "id": "llgdln3dcs6p",
           "name": "SMS, Europe",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2019-01-10T08:53:50.789-08:00",
-          "updated_at": "2026-12-04T05:43:30.069-08:00",
+          "updated_at": "2026-12-04T13:47:58.801-08:00",
           "position": 1,
           "description": null,
           "showcase": false,
@@ -7729,9 +7985,9 @@
         {
           "id": "llgdln3dcs6p",
           "name": "SMS, Europe",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2019-01-10T08:53:50.789-08:00",
-          "updated_at": "2026-12-04T05:43:30.069-08:00",
+          "updated_at": "2026-12-04T13:47:58.801-08:00",
           "position": 1,
           "description": null,
           "showcase": false,
