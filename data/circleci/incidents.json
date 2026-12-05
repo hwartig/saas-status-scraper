@@ -4,22 +4,190 @@
     "name": "CircleCI",
     "url": "https://status.circleci.com",
     "time_zone": "Etc/UTC",
-    "updated_at": "2026-12-04T23:06:57.349Z"
+    "updated_at": "2026-12-05T01:22:32.560Z"
   },
   "incidents": [
     {
       "id": "jd568lzt1ryg",
       "name": "Issues with loading pipeline data",
-      "status": "identified",
+      "status": "resolved",
       "created_at": "2026-12-04T15:01:41.856Z",
-      "updated_at": "2026-12-04T23:06:57.334Z",
-      "monitoring_at": null,
-      "resolved_at": null,
+      "updated_at": "2026-12-05T00:54:52.717Z",
+      "monitoring_at": "2026-12-05T00:04:41.705Z",
+      "resolved_at": "2026-12-05T00:54:52.689Z",
       "impact": "minor",
       "shortlink": "https://stspg.io/24z0y8jyls4w",
       "started_at": "2026-12-04T15:01:41.847Z",
       "page_id": "6w4r0ttlx5ft",
       "incident_updates": [
+        {
+          "id": "7fvpdpzvp7pl",
+          "status": "resolved",
+          "body": "This incident is now resolved. All systems are operating normally, and email, Slack and outbound webhooks are being sent successfully.\n\nSome outbound webhooks were not sent during this incident and will not be resent. If you are missing a downstream action that depends on one, rerun the affected workflow to trigger it. We thank you for your patience while our engineers worked to resolve this issue.\n\nSummary: From approximately 14:50 UTC on Dec 4 to 00:00 UTC on Dec 5, we experienced delays in several areas:\n- Pipeline, workflow and job data, test analytics and resource usage were delayed in the UI, API and reporting. Pipeline pages were current again by about 21:45 UTC.\n- Email and Slack notifications and outbound webhooks were delayed by more than 2 hours at the peak. Email and Slack recovered by about 23:40 UTC, and outbound webhooks by about 00:00 UTC.\n- Submitted workloads continued to run throughout, no pipeline or build data was lost, and commit statuses and checks were not delayed.",
+          "incident_id": "jd568lzt1ryg",
+          "created_at": "2026-12-05T00:54:52.689Z",
+          "updated_at": "2026-12-05T00:54:52.689Z",
+          "display_at": "2026-12-05T00:54:52.689Z",
+          "affected_components": [
+            {
+              "code": "zxxnbynf4dkm",
+              "name": "Pipelines & Workflows",
+              "old_status": "operational",
+              "new_status": "operational"
+            },
+            {
+              "code": "sw1j7xsbdlk4",
+              "name": "CircleCI UI",
+              "old_status": "operational",
+              "new_status": "operational"
+            },
+            {
+              "code": "rms1xkdxxqx1",
+              "name": "Notifications & Status Updates",
+              "old_status": "operational",
+              "new_status": "operational"
+            },
+            {
+              "code": "60j1gp5j396y",
+              "name": "CircleCI Webhooks",
+              "old_status": "operational",
+              "new_status": "operational"
+            },
+            {
+              "code": "gs1qyd7g3l17",
+              "name": "CircleCI Insights",
+              "old_status": "operational",
+              "new_status": "operational"
+            },
+            {
+              "code": "t489m38xq83m",
+              "name": "CircleCI API",
+              "old_status": "operational",
+              "new_status": "operational"
+            },
+            {
+              "code": "h76l32rqwm6x",
+              "name": "Smarter Testing",
+              "old_status": "operational",
+              "new_status": "operational"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
+        {
+          "id": "c84wlrvg9hdf",
+          "status": "monitoring",
+          "body": "Outbound webhooks have recovered and all systems and interfaces are behaving as expected.\n\nWe will monitor for any further issues and update again in 30 minutes to confirm resolution.",
+          "incident_id": "jd568lzt1ryg",
+          "created_at": "2026-12-05T00:04:41.705Z",
+          "updated_at": "2026-12-05T00:04:41.705Z",
+          "display_at": "2026-12-05T00:04:41.705Z",
+          "affected_components": [
+            {
+              "code": "zxxnbynf4dkm",
+              "name": "Pipelines & Workflows",
+              "old_status": "operational",
+              "new_status": "operational"
+            },
+            {
+              "code": "sw1j7xsbdlk4",
+              "name": "CircleCI UI",
+              "old_status": "operational",
+              "new_status": "operational"
+            },
+            {
+              "code": "rms1xkdxxqx1",
+              "name": "Notifications & Status Updates",
+              "old_status": "degraded_performance",
+              "new_status": "operational"
+            },
+            {
+              "code": "60j1gp5j396y",
+              "name": "CircleCI Webhooks",
+              "old_status": "degraded_performance",
+              "new_status": "operational"
+            },
+            {
+              "code": "gs1qyd7g3l17",
+              "name": "CircleCI Insights",
+              "old_status": "operational",
+              "new_status": "operational"
+            },
+            {
+              "code": "t489m38xq83m",
+              "name": "CircleCI API",
+              "old_status": "operational",
+              "new_status": "operational"
+            },
+            {
+              "code": "h76l32rqwm6x",
+              "name": "Smarter Testing",
+              "old_status": "operational",
+              "new_status": "operational"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
+        {
+          "id": "qtm41mb1wlfj",
+          "status": "identified",
+          "body": "Email and slack updates are now fully recovered. Outbound webhooks remain delayed. We are working through the webhook backlog now.  Outbound webhooks were not noted in our last couple updates but have been delayed during that time.\n\nAll other systems and interfaces are current and behaving as expected. Pipelines continue to be executed in a timely fashion.\n\nWe will update again in 30 mins or sooner.",
+          "incident_id": "jd568lzt1ryg",
+          "created_at": "2026-12-04T23:43:13.015Z",
+          "updated_at": "2026-12-04T23:43:13.015Z",
+          "display_at": "2026-12-04T23:43:13.015Z",
+          "affected_components": [
+            {
+              "code": "zxxnbynf4dkm",
+              "name": "Pipelines & Workflows",
+              "old_status": "operational",
+              "new_status": "operational"
+            },
+            {
+              "code": "sw1j7xsbdlk4",
+              "name": "CircleCI UI",
+              "old_status": "degraded_performance",
+              "new_status": "operational"
+            },
+            {
+              "code": "rms1xkdxxqx1",
+              "name": "Notifications & Status Updates",
+              "old_status": "degraded_performance",
+              "new_status": "degraded_performance"
+            },
+            {
+              "code": "60j1gp5j396y",
+              "name": "CircleCI Webhooks",
+              "old_status": "degraded_performance",
+              "new_status": "degraded_performance"
+            },
+            {
+              "code": "gs1qyd7g3l17",
+              "name": "CircleCI Insights",
+              "old_status": "degraded_performance",
+              "new_status": "operational"
+            },
+            {
+              "code": "t489m38xq83m",
+              "name": "CircleCI API",
+              "old_status": "degraded_performance",
+              "new_status": "operational"
+            },
+            {
+              "code": "h76l32rqwm6x",
+              "name": "Smarter Testing",
+              "old_status": "degraded_performance",
+              "new_status": "operational"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
         {
           "id": "34mfrnkr1y53",
           "status": "identified",
@@ -776,9 +944,9 @@
         {
           "id": "t489m38xq83m",
           "name": "CircleCI API",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2025-05-02T13:47:11.283Z",
-          "updated_at": "2026-12-04T15:01:41.925Z",
+          "updated_at": "2026-12-04T23:43:12.797Z",
           "position": 6,
           "description": "Public facing APIs",
           "showcase": true,
@@ -791,9 +959,9 @@
         {
           "id": "sw1j7xsbdlk4",
           "name": "CircleCI UI",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2017-08-11T03:29:32.538Z",
-          "updated_at": "2026-12-04T15:01:41.945Z",
+          "updated_at": "2026-12-04T23:43:12.827Z",
           "position": 7,
           "description": null,
           "showcase": true,
@@ -806,9 +974,9 @@
         {
           "id": "60j1gp5j396y",
           "name": "CircleCI Webhooks",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2021-08-16T17:40:51.027Z",
-          "updated_at": "2026-12-04T15:59:46.365Z",
+          "updated_at": "2026-12-05T00:04:41.648Z",
           "position": 10,
           "description": "Webhooks sent from CircleCI",
           "showcase": true,
@@ -821,9 +989,9 @@
         {
           "id": "gs1qyd7g3l17",
           "name": "CircleCI Insights",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2021-09-08T16:47:55.711Z",
-          "updated_at": "2026-12-04T15:59:46.397Z",
+          "updated_at": "2026-12-04T23:43:12.854Z",
           "position": 11,
           "description": "The CircleCI Insights dashboard provides an overview of the health and usage of your repository build processes.",
           "showcase": true,
@@ -836,9 +1004,9 @@
         {
           "id": "rms1xkdxxqx1",
           "name": "Notifications & Status Updates",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2019-01-21T21:45:43.473Z",
-          "updated_at": "2026-12-04T15:59:46.429Z",
+          "updated_at": "2026-12-05T00:04:41.671Z",
           "position": 13,
           "description": "GitHub Checks, Statuses, and status badges.",
           "showcase": true,
@@ -851,9 +1019,9 @@
         {
           "id": "h76l32rqwm6x",
           "name": "Smarter Testing",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2026-11-26T15:36:38.176Z",
-          "updated_at": "2026-12-04T15:59:46.462Z",
+          "updated_at": "2026-12-04T23:43:12.879Z",
           "position": 14,
           "description": "Subsystem responsible for Smarter Testing feature",
           "showcase": false,
@@ -2869,9 +3037,9 @@
         {
           "id": "t489m38xq83m",
           "name": "CircleCI API",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2025-05-02T13:47:11.283Z",
-          "updated_at": "2026-12-04T15:01:41.925Z",
+          "updated_at": "2026-12-04T23:43:12.797Z",
           "position": 6,
           "description": "Public facing APIs",
           "showcase": true,
@@ -2884,9 +3052,9 @@
         {
           "id": "sw1j7xsbdlk4",
           "name": "CircleCI UI",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2017-08-11T03:29:32.538Z",
-          "updated_at": "2026-12-04T15:01:41.945Z",
+          "updated_at": "2026-12-04T23:43:12.827Z",
           "position": 7,
           "description": null,
           "showcase": true,
@@ -3821,9 +3989,9 @@
         {
           "id": "rms1xkdxxqx1",
           "name": "Notifications & Status Updates",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2019-01-21T21:45:43.473Z",
-          "updated_at": "2026-12-04T15:59:46.429Z",
+          "updated_at": "2026-12-05T00:04:41.671Z",
           "position": 13,
           "description": "GitHub Checks, Statuses, and status badges.",
           "showcase": true,
@@ -4296,9 +4464,9 @@
         {
           "id": "t489m38xq83m",
           "name": "CircleCI API",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2025-05-02T13:47:11.283Z",
-          "updated_at": "2026-12-04T15:01:41.925Z",
+          "updated_at": "2026-12-04T23:43:12.797Z",
           "position": 6,
           "description": "Public facing APIs",
           "showcase": true,
@@ -4311,9 +4479,9 @@
         {
           "id": "sw1j7xsbdlk4",
           "name": "CircleCI UI",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2017-08-11T03:29:32.538Z",
-          "updated_at": "2026-12-04T15:01:41.945Z",
+          "updated_at": "2026-12-04T23:43:12.827Z",
           "position": 7,
           "description": null,
           "showcase": true,
@@ -4404,9 +4572,9 @@
         {
           "id": "sw1j7xsbdlk4",
           "name": "CircleCI UI",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2017-08-11T03:29:32.538Z",
-          "updated_at": "2026-12-04T15:01:41.945Z",
+          "updated_at": "2026-12-04T23:43:12.827Z",
           "position": 7,
           "description": null,
           "showcase": true,
@@ -4610,9 +4778,9 @@
         {
           "id": "sw1j7xsbdlk4",
           "name": "CircleCI UI",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2017-08-11T03:29:32.538Z",
-          "updated_at": "2026-12-04T15:01:41.945Z",
+          "updated_at": "2026-12-04T23:43:12.827Z",
           "position": 7,
           "description": null,
           "showcase": true,
@@ -4834,9 +5002,9 @@
         {
           "id": "t489m38xq83m",
           "name": "CircleCI API",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2025-05-02T13:47:11.283Z",
-          "updated_at": "2026-12-04T15:01:41.925Z",
+          "updated_at": "2026-12-04T23:43:12.797Z",
           "position": 6,
           "description": "Public facing APIs",
           "showcase": true,
@@ -4849,9 +5017,9 @@
         {
           "id": "sw1j7xsbdlk4",
           "name": "CircleCI UI",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2017-08-11T03:29:32.538Z",
-          "updated_at": "2026-12-04T15:01:41.945Z",
+          "updated_at": "2026-12-04T23:43:12.827Z",
           "position": 7,
           "description": null,
           "showcase": true,
@@ -4972,9 +5140,9 @@
         {
           "id": "gs1qyd7g3l17",
           "name": "CircleCI Insights",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2021-09-08T16:47:55.711Z",
-          "updated_at": "2026-12-04T15:59:46.397Z",
+          "updated_at": "2026-12-04T23:43:12.854Z",
           "position": 11,
           "description": "The CircleCI Insights dashboard provides an overview of the health and usage of your repository build processes.",
           "showcase": true,
@@ -5326,9 +5494,9 @@
         {
           "id": "t489m38xq83m",
           "name": "CircleCI API",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2025-05-02T13:47:11.283Z",
-          "updated_at": "2026-12-04T15:01:41.925Z",
+          "updated_at": "2026-12-04T23:43:12.797Z",
           "position": 6,
           "description": "Public facing APIs",
           "showcase": true,
@@ -5439,9 +5607,9 @@
         {
           "id": "gs1qyd7g3l17",
           "name": "CircleCI Insights",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2021-09-08T16:47:55.711Z",
-          "updated_at": "2026-12-04T15:59:46.397Z",
+          "updated_at": "2026-12-04T23:43:12.854Z",
           "position": 11,
           "description": "The CircleCI Insights dashboard provides an overview of the health and usage of your repository build processes.",
           "showcase": true,
@@ -5948,9 +6116,9 @@
         {
           "id": "sw1j7xsbdlk4",
           "name": "CircleCI UI",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2017-08-11T03:29:32.538Z",
-          "updated_at": "2026-12-04T15:01:41.945Z",
+          "updated_at": "2026-12-04T23:43:12.827Z",
           "position": 7,
           "description": null,
           "showcase": true,
@@ -7060,9 +7228,9 @@
         {
           "id": "sw1j7xsbdlk4",
           "name": "CircleCI UI",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2017-08-11T03:29:32.538Z",
-          "updated_at": "2026-12-04T15:01:41.945Z",
+          "updated_at": "2026-12-04T23:43:12.827Z",
           "position": 7,
           "description": null,
           "showcase": true,
@@ -7233,9 +7401,9 @@
         {
           "id": "sw1j7xsbdlk4",
           "name": "CircleCI UI",
-          "status": "degraded_performance",
+          "status": "operational",
           "created_at": "2017-08-11T03:29:32.538Z",
-          "updated_at": "2026-12-04T15:01:41.945Z",
+          "updated_at": "2026-12-04T23:43:12.827Z",
           "position": 7,
           "description": null,
           "showcase": true,
