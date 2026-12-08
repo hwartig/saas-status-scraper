@@ -4,7 +4,7 @@
     "name": "GitHub",
     "url": "https://www.githubstatus.com",
     "time_zone": "Etc/UTC",
-    "updated_at": "2026-12-08T07:32:30.928Z"
+    "updated_at": "2026-12-08T19:47:24.683Z"
   },
   "incidents": [
     {
@@ -230,7 +230,7 @@
       "name": "Incident with Actions",
       "status": "resolved",
       "created_at": "2026-12-04T01:00:28.085Z",
-      "updated_at": "2026-12-04T02:30:11.534Z",
+      "updated_at": "2026-12-08T19:47:24.660Z",
       "monitoring_at": "2026-12-04T01:37:23.514Z",
       "resolved_at": "2026-12-04T02:30:11.506Z",
       "impact": "minor",
@@ -241,10 +241,10 @@
         {
           "id": "l03qbr5vf11w",
           "status": "resolved",
-          "body": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+          "body": "On December 4, 2026, between 00:25 UTC and 01:37 UTC, GitHub Actions, Copilot agent sessions, and code search experienced degraded availability on github.com. In GitHub Actions, an average of 11.85% of workflow runs experienced start delays (peaking at 33.91%), 0.01% failed with infrastructure errors (peaking at 0.07%), some REST API job-detail requests timed out, and workflow logs appeared stale until about 02:40 UTC (resolved at 02:30 UTC). For Copilot agent sessions, live session updates frequently failed to load, with 9.25% of service requests failing on average (peaking at 15.58%) between 00:25 and 01:31 UTC. For code search, about 2.8% of searches failed between 00:25 and 01:30 UTC, mostly GraphQL API searches. <br /> <br />The disruption occurred after routing changes during network gateway maintenance triggered aggressive cache client reconnections across multiple services, exceeding a shared cross-region gateway's connection limit and causing timeouts. <br /> <br />We mitigated the incident by disabling recent cross-region cache routing changes and shifting affected traffic away from that gateway. We have since moved high-volume Actions cache traffic to a higher-capacity network path and are hardening cache retry limits, alerting, and failover playbooks across affected services to prevent recurrence.",
           "incident_id": "v78mpshn6902",
           "created_at": "2026-12-04T02:30:11.506Z",
-          "updated_at": "2026-12-04T02:30:11.506Z",
+          "updated_at": "2026-12-08T19:47:24.653Z",
           "display_at": "2026-12-04T02:30:11.506Z",
           "affected_components": [
             {
@@ -1876,7 +1876,7 @@
       "name": "Investigating degraded experiences across GitHub products",
       "status": "resolved",
       "created_at": "2026-11-25T15:55:19.609Z",
-      "updated_at": "2026-11-25T16:52:16.321Z",
+      "updated_at": "2026-12-08T18:30:57.649Z",
       "monitoring_at": "2026-11-25T16:36:44.112Z",
       "resolved_at": "2026-11-25T16:52:16.287Z",
       "impact": "critical",
@@ -1887,10 +1887,10 @@
         {
           "id": "b6fr25h5xlf5",
           "status": "resolved",
-          "body": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+          "body": "On November 25, 2026, between 15:43 and 16:36 UTC, several GitHub services were degraded. Customers encountered errors or delays using Git operations over SSH, Issues, Pull Requests, Actions, Webhooks, and the GitHub API. Between 15:43 and 16:21 UTC, server errors averaged 3.92% of web application requests, peaking at 17.3%. API errors averaged 2.09% and peaked at 4.4% during that same interval.<br /><br />A brief database write stall caused requests to accumulate and overwhelmed a database connection proxy. The proxy remained saturated after the database resumed processing, causing requests to fail or time out.<br /><br />We paused background work to reduce load, then initiated a failover to another database primary at 16:19 UTC. This cleared the connection backlog, and services recovered progressively through 16:36 UTC.<br /><br />We have shortened database connection-wait timeouts and reduced connection retry limits to help prevent similar backlogs. We are also strengthening background-write throttling and improving incident response procedures to identify and mitigate similar issues more quickly.",
           "incident_id": "qn8mfv6q5hlx",
           "created_at": "2026-11-25T16:52:16.287Z",
-          "updated_at": "2026-11-25T16:52:16.287Z",
+          "updated_at": "2026-12-08T18:30:57.641Z",
           "display_at": "2026-11-25T16:52:16.287Z",
           "affected_components": [
             {
