@@ -4,9 +4,135 @@
     "name": "LaunchDarkly",
     "url": "https://status.launchdarkly.com",
     "time_zone": "America/Los_Angeles",
-    "updated_at": "2026-12-10T01:09:26.834-08:00"
+    "updated_at": "2026-12-10T19:25:54.545-08:00"
   },
   "incidents": [
+    {
+      "id": "5htgghtwk119",
+      "name": "Flag updates delayed for some customers in Southeast Asia",
+      "status": "resolved",
+      "created_at": "2026-12-10T07:09:31.467-08:00",
+      "updated_at": "2026-12-10T10:04:54.601-08:00",
+      "monitoring_at": "2026-12-10T09:03:29.490-08:00",
+      "resolved_at": "2026-12-10T10:04:53.989-08:00",
+      "impact": "minor",
+      "shortlink": "https://stspg.io/p06vscjlvc95",
+      "started_at": "2026-12-10T07:09:31.449-08:00",
+      "page_id": "9404kdk7lkn7",
+      "incident_updates": [
+        {
+          "id": "dy93b5sp35z8",
+          "status": "resolved",
+          "body": "Between approximately 5:40 AM and 8:30 AM PST, some customers in Southeast Asia saw slow or failed requests to the Polling API, client-side SDK endpoints, and the LaunchDarkly web application. This was caused by a degradation at our CDN provider's Singapore location. Flag updates via polling may have been delayed during this window. Streaming connections were not affected. The issue has been resolved and no customer action is required.",
+          "incident_id": "5htgghtwk119",
+          "created_at": "2026-12-10T10:04:53.989-08:00",
+          "updated_at": "2026-12-10T10:04:54.596-08:00",
+          "display_at": "2026-12-10T10:04:53.989-08:00",
+          "affected_components": [
+            {
+              "code": "w5565sdz2kfj",
+              "name": "Flag Delivery Network (core functionality) - Polling API",
+              "old_status": "operational",
+              "new_status": "operational"
+            },
+            {
+              "code": "s9tsyx1529lg",
+              "name": "Websites (non-core functionality) - Website (launchdarkly.com)",
+              "old_status": "operational",
+              "new_status": "operational"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": 2131087777118990533
+        },
+        {
+          "id": "zjbf2gjjxrct",
+          "status": "monitoring",
+          "body": "Our CDN provider has applied a fix for the degradation at its Singapore location, and request latency for customers in Southeast Asia has returned to normal. We are monitoring to make sure things stay stable.",
+          "incident_id": "5htgghtwk119",
+          "created_at": "2026-12-10T09:03:29.490-08:00",
+          "updated_at": "2026-12-10T09:03:30.436-08:00",
+          "display_at": "2026-12-10T09:03:29.490-08:00",
+          "affected_components": [
+            {
+              "code": "w5565sdz2kfj",
+              "name": "Flag Delivery Network (core functionality) - Polling API",
+              "old_status": "degraded_performance",
+              "new_status": "operational"
+            },
+            {
+              "code": "s9tsyx1529lg",
+              "name": "Websites (non-core functionality) - Website (launchdarkly.com)",
+              "old_status": "degraded_performance",
+              "new_status": "operational"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": 2131072324694888544
+        },
+        {
+          "id": "qq7twqzh9njh",
+          "status": "investigating",
+          "body": "We're experiencing a service degradation at our CDN provider's Singapore location. Starting at approximately 5:40 AM PST, some requests from customers in Southeast Asia to the Polling API, the client-side SDK endpoints, and the LaunchDarkly web application have been slow or timing out. Flag updates delivered via polling may be delayed. SDKs continue to serve their last known flag values, and streaming connections are not affected. We have escalated this to our CDN provider and are continuing to monitor.",
+          "incident_id": "5htgghtwk119",
+          "created_at": "2026-12-10T07:09:31.725-08:00",
+          "updated_at": "2026-12-10T07:09:32.703-08:00",
+          "display_at": "2026-12-10T07:09:31.725-08:00",
+          "affected_components": [
+            {
+              "code": "w5565sdz2kfj",
+              "name": "Flag Delivery Network (core functionality) - Polling API",
+              "old_status": "operational",
+              "new_status": "degraded_performance"
+            },
+            {
+              "code": "s9tsyx1529lg",
+              "name": "Websites (non-core functionality) - Website (launchdarkly.com)",
+              "old_status": "operational",
+              "new_status": "degraded_performance"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": 2131043645159862314
+        }
+      ],
+      "components": [
+        {
+          "id": "w5565sdz2kfj",
+          "name": "Polling API",
+          "status": "operational",
+          "created_at": "2017-04-17T09:40:25.815-07:00",
+          "updated_at": "2026-12-10T09:03:29.408-08:00",
+          "position": 3,
+          "description": "Flag updates for SDKs in polling mode",
+          "showcase": true,
+          "start_date": null,
+          "group_id": "vvb9wn53mspf",
+          "page_id": "9404kdk7lkn7",
+          "group": false,
+          "only_show_if_degraded": false
+        },
+        {
+          "id": "s9tsyx1529lg",
+          "name": "Website (launchdarkly.com)",
+          "status": "operational",
+          "created_at": "2023-07-07T11:09:10.987-07:00",
+          "updated_at": "2026-12-10T09:03:29.442-08:00",
+          "position": 4,
+          "description": "The website www.launchdarkly.com",
+          "showcase": false,
+          "start_date": "2023-07-07",
+          "group_id": "tq6zp2bb6wgr",
+          "page_id": "9404kdk7lkn7",
+          "group": false,
+          "only_show_if_degraded": false
+        }
+      ],
+      "reminder_intervals": null
+    },
     {
       "id": "jsmst4t7194v",
       "name": "Warehouse Data Exports delayed",
@@ -935,7 +1061,7 @@
           "name": "Polling API",
           "status": "operational",
           "created_at": "2017-04-17T09:40:25.815-07:00",
-          "updated_at": "2026-08-17T08:29:58.975-07:00",
+          "updated_at": "2026-12-10T09:03:29.408-08:00",
           "position": 3,
           "description": "Flag updates for SDKs in polling mode",
           "showcase": true,
@@ -5138,7 +5264,7 @@
           "name": "Website (launchdarkly.com)",
           "status": "operational",
           "created_at": "2023-07-07T11:09:10.987-07:00",
-          "updated_at": "2026-06-17T18:30:55.715-07:00",
+          "updated_at": "2026-12-10T09:03:29.442-08:00",
           "position": 4,
           "description": "The website www.launchdarkly.com",
           "showcase": false,
@@ -8707,184 +8833,6 @@
         }
       ],
       "components": [],
-      "reminder_intervals": null
-    },
-    {
-      "id": "klxzgdpmrncp",
-      "name": "Investigating Issues with LaunchDarkly Application and Authentication",
-      "status": "resolved",
-      "created_at": "2026-02-26T07:43:45.399-08:00",
-      "updated_at": "2026-02-26T09:06:40.733-08:00",
-      "monitoring_at": "2026-02-26T08:42:33.678-08:00",
-      "resolved_at": "2026-02-26T09:06:40.714-08:00",
-      "impact": "major",
-      "shortlink": "https://stspg.io/zmd22yr1ym0g",
-      "started_at": "2026-02-26T07:43:45.389-08:00",
-      "page_id": "9404kdk7lkn7",
-      "incident_updates": [
-        {
-          "id": "4h7n4shtljl5",
-          "status": "resolved",
-          "body": "The issue with our application and authentication has been resolved. Performance has remained stable following mitigation.",
-          "incident_id": "klxzgdpmrncp",
-          "created_at": "2026-02-26T09:06:40.714-08:00",
-          "updated_at": "2026-02-26T09:06:40.714-08:00",
-          "display_at": "2026-02-26T09:06:40.714-08:00",
-          "affected_components": [
-            {
-              "code": "nz8qpllp3bsz",
-              "name": "Global (core functionality) - Authentication",
-              "old_status": "operational",
-              "new_status": "operational"
-            },
-            {
-              "code": "s57hhrpqqwk1",
-              "name": "Global (core functionality) - Web app (app.launchdarkly.com)",
-              "old_status": "operational",
-              "new_status": "operational"
-            }
-          ],
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "q99xcb9g7vw3",
-          "status": "monitoring",
-          "body": "The issue with our application and authentication has been resolved. Performance has remained stable following mitigation.",
-          "incident_id": "klxzgdpmrncp",
-          "created_at": "2026-02-26T09:04:28.391-08:00",
-          "updated_at": "2026-02-26T09:04:28.391-08:00",
-          "display_at": "2026-02-26T09:04:28.391-08:00",
-          "affected_components": [
-            {
-              "code": "nz8qpllp3bsz",
-              "name": "Global (core functionality) - Authentication",
-              "old_status": "partial_outage",
-              "new_status": "operational"
-            },
-            {
-              "code": "s57hhrpqqwk1",
-              "name": "Global (core functionality) - Web app (app.launchdarkly.com)",
-              "old_status": "partial_outage",
-              "new_status": "operational"
-            }
-          ],
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "dgpnzzv97g50",
-          "status": "monitoring",
-          "body": "The issue with our application and authentication has been identified and a fix has been implemented. We are continuing to monitor the performance of impacted services. We will continue to update this page until it is resolved.",
-          "incident_id": "klxzgdpmrncp",
-          "created_at": "2026-02-26T08:42:33.678-08:00",
-          "updated_at": "2026-02-26T08:42:33.678-08:00",
-          "display_at": "2026-02-26T08:42:33.678-08:00",
-          "affected_components": [
-            {
-              "code": "nz8qpllp3bsz",
-              "name": "Global (core functionality) - Authentication",
-              "old_status": "partial_outage",
-              "new_status": "partial_outage"
-            },
-            {
-              "code": "s57hhrpqqwk1",
-              "name": "Global (core functionality) - Web app (app.launchdarkly.com)",
-              "old_status": "partial_outage",
-              "new_status": "partial_outage"
-            }
-          ],
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "xrf6vx6pq64j",
-          "status": "identified",
-          "body": "Some customers are experiencing issues with accessing the web app and authentication. Some customers may see a low number of errors with flag evaluation, as well, but generally our Flag Delivery Network is functional. We have identified the issue and are continuing our work to resolve it.",
-          "incident_id": "klxzgdpmrncp",
-          "created_at": "2026-02-26T08:17:27.105-08:00",
-          "updated_at": "2026-02-26T08:17:27.105-08:00",
-          "display_at": "2026-02-26T08:17:27.105-08:00",
-          "affected_components": [
-            {
-              "code": "nz8qpllp3bsz",
-              "name": "Global (core functionality) - Authentication",
-              "old_status": "partial_outage",
-              "new_status": "partial_outage"
-            },
-            {
-              "code": "s57hhrpqqwk1",
-              "name": "Global (core functionality) - Web app (app.launchdarkly.com)",
-              "old_status": "partial_outage",
-              "new_status": "partial_outage"
-            }
-          ],
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "ry88mcbs338b",
-          "status": "investigating",
-          "body": "Some customers are experiencing issues with accessing the web app and authentication. We are investigating and will provide updates as they become available.",
-          "incident_id": "klxzgdpmrncp",
-          "created_at": "2026-02-26T07:43:45.517-08:00",
-          "updated_at": "2026-02-26T07:43:45.517-08:00",
-          "display_at": "2026-02-26T07:43:45.517-08:00",
-          "affected_components": [
-            {
-              "code": "nz8qpllp3bsz",
-              "name": "Global (core functionality) - Authentication",
-              "old_status": "operational",
-              "new_status": "partial_outage"
-            },
-            {
-              "code": "s57hhrpqqwk1",
-              "name": "Global (core functionality) - Web app (app.launchdarkly.com)",
-              "old_status": "operational",
-              "new_status": "partial_outage"
-            }
-          ],
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        }
-      ],
-      "components": [
-        {
-          "id": "nz8qpllp3bsz",
-          "name": "Authentication",
-          "status": "operational",
-          "created_at": "2023-07-07T11:02:17.209-07:00",
-          "updated_at": "2026-07-13T15:33:52.062-07:00",
-          "position": 1,
-          "description": "UI & API Authentication Mechanisms",
-          "showcase": true,
-          "start_date": "2023-07-07",
-          "group_id": "17840mm6444k",
-          "page_id": "9404kdk7lkn7",
-          "group": false,
-          "only_show_if_degraded": false
-        },
-        {
-          "id": "s57hhrpqqwk1",
-          "name": "Web app (app.launchdarkly.com)",
-          "status": "operational",
-          "created_at": "2023-07-07T11:07:04.790-07:00",
-          "updated_at": "2026-07-13T15:35:35.856-07:00",
-          "position": 3,
-          "description": "The website app.launchdarkly.com",
-          "showcase": true,
-          "start_date": "2023-07-07",
-          "group_id": "17840mm6444k",
-          "page_id": "9404kdk7lkn7",
-          "group": false,
-          "only_show_if_degraded": false
-        }
-      ],
       "reminder_intervals": null
     }
   ]
