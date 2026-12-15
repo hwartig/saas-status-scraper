@@ -4,7 +4,7 @@
     "name": "GitHub",
     "url": "https://www.githubstatus.com",
     "time_zone": "Etc/UTC",
-    "updated_at": "2026-12-14T06:13:54.356Z"
+    "updated_at": "2026-12-15T00:04:25.892Z"
   },
   "incidents": [
     {
@@ -12,7 +12,7 @@
       "name": "Incident with Webhooks",
       "status": "resolved",
       "created_at": "2026-12-13T19:13:26.121Z",
-      "updated_at": "2026-12-13T21:00:32.488Z",
+      "updated_at": "2026-12-14T21:37:28.104Z",
       "monitoring_at": "2026-12-13T19:30:35.093Z",
       "resolved_at": "2026-12-13T21:00:32.457Z",
       "impact": "minor",
@@ -23,10 +23,10 @@
         {
           "id": "0p8fzytsdbbb",
           "status": "resolved",
-          "body": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+          "body": "On December 13, 2026, from 17:25 through 19:23 UTC, some requests to the webhooks REST API were slow or failed. About 0.54% of requests to the webhooks REST API failed during this period, with a peak one-minute failure rate of 1.65%. Webhook delivery itself was not affected. The requests were slowed by degraded read performance in one region of our cloud database provider. We mitigated the impact by moving reads to a healthy region. We are working to improve our regional failure detection and failover process to reduce time to mitigation.",
           "incident_id": "3frb6d8ttxj6",
           "created_at": "2026-12-13T21:00:32.457Z",
-          "updated_at": "2026-12-13T21:00:32.457Z",
+          "updated_at": "2026-12-14T21:37:28.100Z",
           "display_at": "2026-12-13T21:00:32.457Z",
           "affected_components": [
             {
@@ -2000,7 +2000,7 @@
       "name": "Increased latency for GitHub notifications",
       "status": "resolved",
       "created_at": "2026-12-01T21:27:08.743Z",
-      "updated_at": "2026-12-01T23:12:41.194Z",
+      "updated_at": "2026-12-14T16:51:53.209Z",
       "monitoring_at": null,
       "resolved_at": "2026-12-01T23:12:41.163Z",
       "impact": "major",
@@ -2011,10 +2011,10 @@
         {
           "id": "kf2pgkqvr6t7",
           "status": "resolved",
-          "body": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+          "body": "On December 1, 2026, between 19:45 and 23:15 UTC, notifications on GitHub were delayed. At the peak, the median delivery delay was about 44 minutes. During the worst part of the incident, about 24% of notifications were delivered within 10 minutes. The delays happened because a database cluster that stores notification subscription data ran out of available connections after a configuration change to our database throttling system. We rolled back the configuration change and added worker capacity, and all delayed notifications were delivered by 23:15 UTC. We are reducing database contention in notification subscription processing and improving how we validate database throttling changes in order to detect this condition earlier.",
           "incident_id": "r2ffm5ty5sfc",
           "created_at": "2026-12-01T23:12:41.163Z",
-          "updated_at": "2026-12-01T23:12:41.163Z",
+          "updated_at": "2026-12-14T16:51:53.202Z",
           "display_at": "2026-12-01T23:12:41.163Z",
           "affected_components": null,
           "deliver_notifications": true,

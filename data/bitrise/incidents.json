@@ -4,9 +4,82 @@
     "name": "Bitrise",
     "url": "https://status.bitrise.io",
     "time_zone": "Etc/UTC",
-    "updated_at": "2026-12-14T06:13:45.922Z"
+    "updated_at": "2026-12-15T02:20:25.501Z"
   },
   "incidents": [
+    {
+      "id": "grc35bc8j3f2",
+      "name": "Release Management: delayed release processing and stuck store uploads",
+      "status": "resolved",
+      "created_at": "2026-12-15T01:56:26.406Z",
+      "updated_at": "2026-12-15T02:05:48.214Z",
+      "monitoring_at": "2026-12-15T01:56:26.536Z",
+      "resolved_at": "2026-12-15T02:05:48.186Z",
+      "impact": "minor",
+      "shortlink": "https://stspg.io/zxjv6qsckrzw",
+      "started_at": "2026-12-15T01:56:26.396Z",
+      "page_id": "1q8r4n02vb2k",
+      "incident_updates": [
+        {
+          "id": "ll0jnvn01jr3",
+          "status": "resolved",
+          "body": "This incident has been resolved.",
+          "incident_id": "grc35bc8j3f2",
+          "created_at": "2026-12-15T02:05:48.186Z",
+          "updated_at": "2026-12-15T02:05:48.186Z",
+          "display_at": "2026-12-15T02:05:48.186Z",
+          "affected_components": [
+            {
+              "code": "s1gt6l15tntb",
+              "name": "📦 Release Management",
+              "old_status": "degraded_performance",
+              "new_status": "operational"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
+        {
+          "id": "56t1cpb73hjq",
+          "status": "monitoring",
+          "body": "Between December 11, 20:19 UTC and December 15, 01:46 UTC, Release Management did not process some background events. During this time you may have seen:\n\n- Releases stuck at “Uploading to TestFlight” or “Uploading to Google Play Console”, even though the build had reached the store\n- TestFlight uploads marked as failed after two hours\n- Release candidates not updating to the latest build, and automatic store uploads not starting\n- Missing Slack and Microsoft Teams notifications, outgoing webhooks, release automations, tester notifications and release history entries\n\nBuilds, artifacts and the uploads to the stores themselves were not affected.\n\nWe have fixed the cause and the delayed events are now being processed. Affected releases should update on their own. As the backlog is processed, you may receive notifications, webhooks and automation triggers for events from the past few days, possibly out of order.\n\nIf a release still shows an upload in progress or failed, retry the upload from the release page, or contact support. We are monitoring and will post another update once processing has caught up.",
+          "incident_id": "grc35bc8j3f2",
+          "created_at": "2026-12-15T01:56:26.536Z",
+          "updated_at": "2026-12-15T01:56:26.536Z",
+          "display_at": "2026-12-15T01:56:26.536Z",
+          "affected_components": [
+            {
+              "code": "s1gt6l15tntb",
+              "name": "📦 Release Management",
+              "old_status": "operational",
+              "new_status": "degraded_performance"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        }
+      ],
+      "components": [
+        {
+          "id": "s1gt6l15tntb",
+          "name": "📦 Release Management",
+          "status": "operational",
+          "created_at": "2020-09-29T15:40:40.621Z",
+          "updated_at": "2026-12-15T02:05:48.140Z",
+          "position": 3,
+          "description": "Any outages related to app distribution, device testing, install pages, and other features and services for Release Management.",
+          "showcase": true,
+          "start_date": "2020-09-29",
+          "group_id": null,
+          "page_id": "1q8r4n02vb2k",
+          "group": false,
+          "only_show_if_degraded": false
+        }
+      ],
+      "reminder_intervals": null
+    },
     {
       "id": "06x5rlt4m7lp",
       "name": "GitHub services are down",
@@ -3947,7 +4020,7 @@
           "name": "📦 Release Management",
           "status": "operational",
           "created_at": "2020-09-29T15:40:40.621Z",
-          "updated_at": "2026-11-16T12:45:40.886Z",
+          "updated_at": "2026-12-15T02:05:48.140Z",
           "position": 3,
           "description": "Any outages related to app distribution, device testing, install pages, and other features and services for Release Management.",
           "showcase": true,
@@ -6257,7 +6330,7 @@
           "name": "📦 Release Management",
           "status": "operational",
           "created_at": "2020-09-29T15:40:40.621Z",
-          "updated_at": "2026-11-16T12:45:40.886Z",
+          "updated_at": "2026-12-15T02:05:48.140Z",
           "position": 3,
           "description": "Any outages related to app distribution, device testing, install pages, and other features and services for Release Management.",
           "showcase": true,
@@ -8020,139 +8093,6 @@
           "deliver_notifications": true,
           "custom_tweet": null,
           "tweet_id": 1990832523526701331
-        }
-      ],
-      "components": [
-        {
-          "id": "jmwzblpshvb7",
-          "name": "⚙️ Builds (CI)",
-          "status": "operational",
-          "created_at": "2015-10-31T15:46:48.508Z",
-          "updated_at": "2026-11-18T09:18:21.031Z",
-          "position": 1,
-          "description": "Any outages related to running builds on Bitrise. Some examples: build queues, builds fail to start, issues with scheduled builds, Steps, the Workflow Editor, and failures on app.bitrise.io.",
-          "showcase": true,
-          "start_date": null,
-          "group_id": null,
-          "page_id": "1q8r4n02vb2k",
-          "group": false,
-          "only_show_if_degraded": false
-        }
-      ],
-      "reminder_intervals": "[]"
-    },
-    {
-      "id": "9kbsb7mfw4hf",
-      "name": "Bitrise web application (app.bitrise.io) unavailable",
-      "status": "resolved",
-      "created_at": "2025-11-18T11:53:13.462Z",
-      "updated_at": "2025-11-18T20:36:26.161Z",
-      "monitoring_at": "2025-11-18T15:17:47.549Z",
-      "resolved_at": "2025-11-18T20:36:25.848Z",
-      "impact": "major",
-      "shortlink": "https://stspg.io/37n3xfnjxjdb",
-      "started_at": "2025-11-18T11:53:13.455Z",
-      "page_id": "1q8r4n02vb2k",
-      "incident_updates": [
-        {
-          "id": "rtgthn8z2s3w",
-          "status": "resolved",
-          "body": "This incident has been resolved.",
-          "incident_id": "9kbsb7mfw4hf",
-          "created_at": "2025-11-18T20:36:25.848Z",
-          "updated_at": "2025-11-18T20:36:26.156Z",
-          "display_at": "2025-11-18T20:36:25.848Z",
-          "affected_components": [
-            {
-              "code": "jmwzblpshvb7",
-              "name": "⚙️ Builds (CI)",
-              "old_status": "degraded_performance",
-              "new_status": "operational"
-            }
-          ],
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": 1990881806166733306
-        },
-        {
-          "id": "cyvmslbyjlfy",
-          "status": "monitoring",
-          "body": "We are no longer observing errors in increased latency related to the Cloudflare outage. We have re-enabled our Cloudflare services that were temporarily disabled.",
-          "incident_id": "9kbsb7mfw4hf",
-          "created_at": "2025-11-18T20:35:43.650Z",
-          "updated_at": "2025-11-18T20:35:43.956Z",
-          "display_at": "2025-11-18T20:35:43.650Z",
-          "affected_components": [
-            {
-              "code": "jmwzblpshvb7",
-              "name": "⚙️ Builds (CI)",
-              "old_status": "degraded_performance",
-              "new_status": "degraded_performance"
-            }
-          ],
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": 1990881628978360381
-        },
-        {
-          "id": "bfr4prmhnhz3",
-          "status": "monitoring",
-          "body": "We have stopped routing traffic through Cloudflare, and most of our services are now functioning normally. Our team is monitoring performance and completing final checks.",
-          "incident_id": "9kbsb7mfw4hf",
-          "created_at": "2025-11-18T15:17:47.549Z",
-          "updated_at": "2025-11-18T15:17:47.883Z",
-          "display_at": "2025-11-18T15:17:47.549Z",
-          "affected_components": [
-            {
-              "code": "jmwzblpshvb7",
-              "name": "⚙️ Builds (CI)",
-              "old_status": "partial_outage",
-              "new_status": "partial_outage"
-            }
-          ],
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": 1990801618129088939
-        },
-        {
-          "id": "n746x1xvggpm",
-          "status": "identified",
-          "body": "We are aware that the web app error is due to a current Cloudflare Global Network outage",
-          "incident_id": "9kbsb7mfw4hf",
-          "created_at": "2025-11-18T11:58:10.226Z",
-          "updated_at": "2025-11-18T12:20:32.836Z",
-          "display_at": "2025-11-18T11:58:10.226Z",
-          "affected_components": [
-            {
-              "code": "jmwzblpshvb7",
-              "name": "⚙️ Builds (CI)",
-              "old_status": "partial_outage",
-              "new_status": "partial_outage"
-            }
-          ],
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": 1990757011626353134
-        },
-        {
-          "id": "61kpc9zj86pc",
-          "status": "investigating",
-          "body": "We are currently investigating the web application being unavailable",
-          "incident_id": "9kbsb7mfw4hf",
-          "created_at": "2025-11-18T11:53:13.548Z",
-          "updated_at": "2025-11-18T11:53:13.995Z",
-          "display_at": "2025-11-18T11:53:13.548Z",
-          "affected_components": [
-            {
-              "code": "jmwzblpshvb7",
-              "name": "⚙️ Builds (CI)",
-              "old_status": "operational",
-              "new_status": "partial_outage"
-            }
-          ],
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": 1990750137959035375
         }
       ],
       "components": [
