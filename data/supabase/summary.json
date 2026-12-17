@@ -3,17 +3,17 @@
     "id": "01KJZVWMNKKQM1MY9H5QWY34VG",
     "name": "Supabase",
     "url": "https://status.supabase.com/",
-    "updated_at": "2026-12-17T12:32:37Z"
+    "updated_at": "2026-12-17T18:41:16Z"
   },
   "status": {
-    "description": "All Systems Operational",
-    "indicator": "none"
+    "description": "Partial System Degradation",
+    "indicator": "minor"
   },
   "components": [
     {
       "id": "01KJZVWMNKVZ4ESY3EZ8SXDRE5",
       "name": "Auth",
-      "status": "operational",
+      "status": "degraded_performance",
       "created_at": "2026-03-05T20:44:07Z",
       "updated_at": "2026-11-24T00:49:59Z",
       "position": 0,
@@ -23,15 +23,44 @@
   ],
   "incidents": [
     {
+      "id": "01MA2MY02WW2GZ7M24PQFCYJSC",
+      "name": "Intermittent 526 errors when connecting to projects",
+      "status": "investigating",
+      "created_at": "2026-12-17T18:41:16Z",
+      "updated_at": "2026-12-17T18:41:16Z",
+      "impact": "minor",
+      "page_id": "01KJZVWMNKKQM1MY9H5QWY34VG",
+      "incident_updates": [
+        {
+          "id": "01MA2MY048S3N04DXER7TTWZ4G",
+          "body": "Some users are seeing 526 errors when connecting to their projects. The errors are transient and usually clear within a few minutes. We are aware of the issue and are working on a fix.",
+          "created_at": "2026-12-17T18:41:16Z",
+          "display_at": "2026-12-17T18:41:16Z",
+          "incident_id": "01MA2MY02WW2GZ7M24PQFCYJSC",
+          "status": "investigating",
+          "updated_at": "2026-12-17T18:41:16Z"
+        }
+      ]
+    },
+    {
       "id": "01MA1W338ZY39240D1MZ6A67RX",
       "name": "Delayed project operations in EU regions",
       "status": "monitoring",
       "created_at": "2026-12-17T11:27:09Z",
-      "updated_at": "2026-12-17T12:32:37Z",
+      "updated_at": "2026-12-17T16:29:26Z",
       "monitoring_at": "2026-12-17T12:32:37Z",
       "impact": "major",
       "page_id": "01KJZVWMNKKQM1MY9H5QWY34VG",
       "incident_updates": [
+        {
+          "id": "01MA2D6FKTXP3RYQGMA2R13T0H",
+          "body": "Project operations in our EU regions continue to work normally since our mitigation at about 12:10 UTC. Some operations may take a little longer than usual while we finish recovering the underlying system. \n\nIf an operation failed earlier during this incident, such as restoring a paused project, please retry it. Running projects, their databases, and APIs were not affected. \n\nWe will post another update once recovery is complete.",
+          "created_at": "2026-12-17T16:26:06Z",
+          "display_at": "2026-12-17T16:29:26Z",
+          "incident_id": "01MA1W338ZY39240D1MZ6A67RX",
+          "status": "monitoring",
+          "updated_at": "2026-12-17T16:29:26Z"
+        },
         {
           "id": "01MA1YMX3KA3JC9H87VTQEDDAM",
           "body": "We have applied a mitigation, and project operations in our EU regions have been recovering since about 12:10 UTC. If an operation failed during this incident, such as restoring a paused project, please retry it. \n\nWe are monitoring and continuing to work on the underlying cause. Running projects, their databases, and APIs were not affected.",

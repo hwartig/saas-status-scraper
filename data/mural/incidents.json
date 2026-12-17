@@ -4,15 +4,15 @@
     "name": "Mural",
     "url": "https://status.mural.co",
     "time_zone": "America/Argentina/Buenos_Aires",
-    "updated_at": "2026-12-17T08:54:44.452-03:00"
+    "updated_at": "2026-12-17T14:29:08.271-03:00"
   },
   "incidents": [
     {
       "id": "cbjsr2s7338x",
       "name": "Users are unable to sign In to Mural",
-      "status": "resolved",
+      "status": "postmortem",
       "created_at": "2026-12-09T14:09:18.058-03:00",
-      "updated_at": "2026-12-09T15:16:40.154-03:00",
+      "updated_at": "2026-12-17T11:58:22.833-03:00",
       "monitoring_at": "2026-12-09T14:14:52.058-03:00",
       "resolved_at": "2026-12-09T15:16:40.129-03:00",
       "impact": "critical",
@@ -20,6 +20,19 @@
       "started_at": "2026-12-09T14:09:18.048-03:00",
       "page_id": "dbk70dpy3n7h",
       "incident_updates": [
+        {
+          "id": "mzvjj9f2nyq9",
+          "status": "postmortem",
+          "body": "## **Mural App Access Disruption — December 9, 2026**\n\n**Affected service:** Mural web application  \n**Incident window:** 16:02–17:16 UTC  \n**Status:** Resolved\n\n**Summary**  \nOn December 9, some users were unable to access the Mural web application. Users attempting to sign in were being left on a loading login screen. We restored access by rolling back a software change and confirmed the app was working again.\n\n**Impact**  \nDuring the incident, affected users could not access Mural.\n\n### **Timeline of Events \\(in UTC\\)**\n\n* **16:00** — A change was deployed that resulted in the Mural app being inaccessible and remaining on a loading screen.\n* **16:02** — The first customer report of access issues was received.\n* **16:03** — Mural’s incident response team initiated investigations. The change associated with the issue was immediately identified.\n* **16:09** — We posted an update on our status page to notify users of the ongoing incident.\n* **16:08** — The team initiated an emergency rollback.\n* **16:14** — The app began working again. The status page was updated to indicate service was restored and we were monitoring the system.\n* **17:16** — Incident marked as **resolved** after the stable monitoring period.\n\n**Cause**  \nA change to a software dependency caused the web application to fail while loading in production. The issue was not caught by our existing checks before the change reached users.\n\n**Resolution**  \nWe rolled back the change and confirmed that Mural was accessible again. We monitored the service before marking the incident resolved at 17:16 UTC.\n\n**Follow-up**  \nWe are improving the checks we run before releasing changes, adding monitoring for application startup failures, and reviewing our error handling and rollback procedures to make these faster.\n\nWe apologize for the disruption and thank our customers for their patience.",
+          "incident_id": "cbjsr2s7338x",
+          "created_at": "2026-12-17T11:55:56.685-03:00",
+          "updated_at": "2026-12-17T11:58:22.830-03:00",
+          "display_at": null,
+          "affected_components": null,
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
         {
           "id": "6f22j71d7yfp",
           "status": "resolved",

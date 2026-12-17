@@ -4,9 +4,39 @@
     "name": "GitHub",
     "url": "https://www.githubstatus.com",
     "time_zone": "Etc/UTC",
-    "updated_at": "2026-12-17T11:55:14.127Z"
+    "updated_at": "2026-12-17T17:29:17.179Z"
   },
   "incidents": [
+    {
+      "id": "0vblkkm11jp4",
+      "name": "Incident with GitHub Services",
+      "status": "resolved",
+      "created_at": "2026-12-17T16:00:00.000Z",
+      "updated_at": "2026-12-17T17:10:45.111Z",
+      "monitoring_at": null,
+      "resolved_at": "2026-12-17T16:00:00.000Z",
+      "impact": "none",
+      "shortlink": "https://stspg.io/bnq8nqh1cvg9",
+      "started_at": "2026-12-17T17:10:45.037Z",
+      "page_id": "kctbh9vrtdwd",
+      "incident_updates": [
+        {
+          "id": "c5nmc22pnmlf",
+          "status": "resolved",
+          "body": "On December 17, 2026, between 15:58 and 16:06 UTC, a transient database infrastructure failure caused elevated error rates on github.com. During this time, users may have seen failed API requests, Git LFS errors, and failures on github.com.\n\nThe affected databases have been restored to a healthy state, and all services have recovered.",
+          "incident_id": "0vblkkm11jp4",
+          "created_at": "2026-12-17T17:10:45.101Z",
+          "updated_at": "2026-12-17T17:10:45.101Z",
+          "display_at": "2026-12-17T16:00:00.000Z",
+          "affected_components": null,
+          "deliver_notifications": false,
+          "custom_tweet": null,
+          "tweet_id": null
+        }
+      ],
+      "components": [],
+      "reminder_intervals": null
+    },
     {
       "id": "d3qyz0m9fr1n",
       "name": "Disruption with some GitHub services due to Docker outage",
@@ -1236,7 +1266,7 @@
       "name": "Disruption with some GitHub services",
       "status": "resolved",
       "created_at": "2026-12-02T22:24:24.874Z",
-      "updated_at": "2026-12-02T23:06:36.535Z",
+      "updated_at": "2026-12-17T14:43:27.663Z",
       "monitoring_at": null,
       "resolved_at": "2026-12-02T23:06:36.421Z",
       "impact": "minor",
@@ -1247,10 +1277,10 @@
         {
           "id": "b8y4qjl5m373",
           "status": "resolved",
-          "body": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+          "body": "On December 2, 2026, from 22:17 to 23:06 UTC, GitHub experienced delays in notification delivery for approximately 49 minutes. The notifications delays were a downstream effect of the broader incident earlier that day, in which infrastructure saturation and aggressive retry behavior caused a backlog of background jobs. Please refer to the combined incident summary for details on the impact, mitigation, and prevention measures: https://www.githubstatus.com/incidents/121bhnw0ptrb",
           "incident_id": "fz3np48rbd0h",
           "created_at": "2026-12-02T23:06:36.421Z",
-          "updated_at": "2026-12-02T23:06:36.421Z",
+          "updated_at": "2026-12-17T14:43:27.654Z",
           "display_at": "2026-12-02T23:06:36.421Z",
           "affected_components": null,
           "deliver_notifications": true,
@@ -10234,164 +10264,6 @@
         }
       ],
       "components": [],
-      "reminder_intervals": null
-    },
-    {
-      "id": "l7ycmglmykgg",
-      "name": "Disruption with some Copilot services",
-      "status": "resolved",
-      "created_at": "2026-10-28T14:12:53.821Z",
-      "updated_at": "2026-11-04T18:30:45.379Z",
-      "monitoring_at": "2026-10-28T15:26:14.736Z",
-      "resolved_at": "2026-10-28T15:28:19.237Z",
-      "impact": "critical",
-      "shortlink": "https://stspg.io/bwcyq078jzms",
-      "started_at": "2026-10-28T14:12:53.814Z",
-      "page_id": "kctbh9vrtdwd",
-      "incident_updates": [
-        {
-          "id": "wd3yvwdcfbs8",
-          "status": "resolved",
-          "body": "On October 28, 2026, between 13:52 and 15:24 UTC, Copilot users saw errors when using several GPT-family models and the MAI Code 1.1 Flash model. Affected experiences included Copilot Chat in IDEs and on GitHub.com, the Copilot CLI, Copilot Code Review, the Copilot Coding Agent, Code Scanning Autofix, and Code Quality. About 9.73% of requests to the affected models failed, with a peak of about 36.97% at the start of the incident.<br /><br />The errors happened because a credential that we use to authenticate with an upstream model provider became invalid. We mitigated the incident by replacing the credential and redeploying the service. We are strengthening how we manage credentials for upstream providers to prevent this type of failure, returning retryable errors when an upstream provider rejects a request, and improving our monitoring so that we detect and mitigate this type of problem faster in the future.",
-          "incident_id": "l7ycmglmykgg",
-          "created_at": "2026-10-28T15:28:19.237Z",
-          "updated_at": "2026-11-04T18:30:45.375Z",
-          "display_at": "2026-10-28T15:28:19.237Z",
-          "affected_components": [
-            {
-              "code": "pjmpxvq2cmr2",
-              "name": "Copilot",
-              "old_status": "operational",
-              "new_status": "operational"
-            }
-          ],
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "q7qm7xkywr3g",
-          "status": "monitoring",
-          "body": "The degradation affecting Copilot has been mitigated. We are monitoring to ensure stability.",
-          "incident_id": "l7ycmglmykgg",
-          "created_at": "2026-10-28T15:26:14.736Z",
-          "updated_at": "2026-10-28T15:26:14.736Z",
-          "display_at": "2026-10-28T15:26:14.736Z",
-          "affected_components": [
-            {
-              "code": "pjmpxvq2cmr2",
-              "name": "Copilot",
-              "old_status": "degraded_performance",
-              "new_status": "operational"
-            }
-          ],
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "00mgpmw475dn",
-          "status": "investigating",
-          "body": "Copilot is experiencing degraded performance. We are continuing to investigate.",
-          "incident_id": "l7ycmglmykgg",
-          "created_at": "2026-10-28T15:24:40.346Z",
-          "updated_at": "2026-10-28T15:24:40.346Z",
-          "display_at": "2026-10-28T15:24:40.346Z",
-          "affected_components": [
-            {
-              "code": "pjmpxvq2cmr2",
-              "name": "Copilot",
-              "old_status": "operational",
-              "new_status": "degraded_performance"
-            }
-          ],
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "xm3jx0zs86q3",
-          "status": "investigating",
-          "body": "We have applied the mitigation and are seeing signs of recovery. We will continue to monitor and expect full resolution soon.",
-          "incident_id": "l7ycmglmykgg",
-          "created_at": "2026-10-28T15:15:25.873Z",
-          "updated_at": "2026-10-28T15:15:25.873Z",
-          "display_at": "2026-10-28T15:15:25.873Z",
-          "affected_components": null,
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "pgsl3mczkww8",
-          "status": "investigating",
-          "body": "We are experiencing degraded availability for the GPT-5.3-Codex, GPT-5.6 Luna, GPT-6.1 Sol, GPT-5.6 Terra, GPT-6 Luna, and MAI Code 1.1 Flash models in Copilot products and IDE surfaces. We have identified the root cause and working to apply a mitigation. While we work to resolve the issue we recommend choosing another model to continue using Copilot.",
-          "incident_id": "l7ycmglmykgg",
-          "created_at": "2026-10-28T14:55:32.445Z",
-          "updated_at": "2026-10-28T14:55:32.445Z",
-          "display_at": "2026-10-28T14:55:32.445Z",
-          "affected_components": null,
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "pl0cc021gtvj",
-          "status": "investigating",
-          "body": "We are experiencing degraded availability for the GPT-5.3-Codex, GPT-5.6 Luna, GPT-6.1 Sol, GPT-5.6 Terra, GPT-6 Luna, and MAI Code 1.1 Flash models in Copilot products and IDE surfaces. This is due to an issue with an upstream model provider. While we work with them to resolve the issue we recommend choosing another model to continue using Copilot.",
-          "incident_id": "l7ycmglmykgg",
-          "created_at": "2026-10-28T14:33:55.402Z",
-          "updated_at": "2026-10-28T14:33:55.402Z",
-          "display_at": "2026-10-28T14:33:55.402Z",
-          "affected_components": null,
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "lwxljgnlw669",
-          "status": "investigating",
-          "body": "We are experiencing issues with upstream model providers resulting in a degraded experience across Copilot services. The team is actively investigating the issue.",
-          "incident_id": "l7ycmglmykgg",
-          "created_at": "2026-10-28T14:15:46.574Z",
-          "updated_at": "2026-10-28T14:15:46.574Z",
-          "display_at": "2026-10-28T14:15:46.574Z",
-          "affected_components": null,
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "0y1yf8q6pr8k",
-          "status": "investigating",
-          "body": "We are investigating reports of impacted performance for some GitHub services.",
-          "incident_id": "l7ycmglmykgg",
-          "created_at": "2026-10-28T14:12:53.892Z",
-          "updated_at": "2026-10-28T14:12:53.892Z",
-          "display_at": "2026-10-28T14:12:53.892Z",
-          "affected_components": null,
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        }
-      ],
-      "components": [
-        {
-          "id": "pjmpxvq2cmr2",
-          "name": "Copilot",
-          "status": "operational",
-          "created_at": "2022-06-21T16:04:33.017Z",
-          "updated_at": "2026-12-10T19:00:32.123Z",
-          "position": 10,
-          "description": null,
-          "showcase": true,
-          "start_date": "2022-06-21",
-          "group_id": null,
-          "page_id": "kctbh9vrtdwd",
-          "group": false,
-          "only_show_if_degraded": false
-        }
-      ],
       "reminder_intervals": null
     }
   ]
