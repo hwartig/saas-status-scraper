@@ -3,9 +3,39 @@
     "id": "01KJZVWMNKKQM1MY9H5QWY34VG",
     "name": "Supabase",
     "url": "https://status.supabase.com/",
-    "updated_at": "2026-12-14T17:31:43Z"
+    "updated_at": "2026-12-17T12:32:37Z"
   },
   "incidents": [
+    {
+      "id": "01MA1W338ZY39240D1MZ6A67RX",
+      "name": "Delayed project operations in EU regions",
+      "status": "monitoring",
+      "created_at": "2026-12-17T11:27:09Z",
+      "updated_at": "2026-12-17T12:32:37Z",
+      "monitoring_at": "2026-12-17T12:32:37Z",
+      "impact": "major",
+      "page_id": "01KJZVWMNKKQM1MY9H5QWY34VG",
+      "incident_updates": [
+        {
+          "id": "01MA1YMX3KA3JC9H87VTQEDDAM",
+          "body": "We have applied a mitigation, and project operations in our EU regions have been recovering since about 12:10 UTC. If an operation failed during this incident, such as restoring a paused project, please retry it. \n\nWe are monitoring and continuing to work on the underlying cause. Running projects, their databases, and APIs were not affected.",
+          "created_at": "2026-12-17T12:11:50Z",
+          "display_at": "2026-12-17T12:32:37Z",
+          "incident_id": "01MA1W338ZY39240D1MZ6A67RX",
+          "status": "monitoring",
+          "updated_at": "2026-12-17T12:32:37Z"
+        },
+        {
+          "id": "01MA1W3498YCH1P1H3YDD6GZYV",
+          "body": "We are investigating delays and failures in some project operations for projects in our EU regions (Ireland, Frankfurt, London, Paris, Stockholm, and Zurich), starting at about 09:50 UTC. \n\nRestoring paused projects is currently failing. Other operations may also be delayed or fail, including restoring to a new project, Postgres version upgrades, backups, changes to database and connection pooler settings, and setting up branches and read replicas. \n\nRunning projects, their databases, and APIs are not affected. Projects in other regions are not affected.",
+          "created_at": "2026-12-17T11:27:10Z",
+          "display_at": "2026-12-17T11:38:54Z",
+          "incident_id": "01MA1W338ZY39240D1MZ6A67RX",
+          "status": "investigating",
+          "updated_at": "2026-12-17T11:38:54Z"
+        }
+      ]
+    },
     {
       "id": "01M9TNB6NXYAF37YS7R6DZXHSQ",
       "name": "Logs and Metrics Issues",
@@ -1056,45 +1086,6 @@
           "incident_id": "01M61N1EA48SQQYHEJ5H8XQA2W",
           "status": "monitoring",
           "updated_at": "2026-10-28T16:21:08Z"
-        }
-      ]
-    },
-    {
-      "id": "01M5JCGSKAHFMP1Y4YK2QJMGHH",
-      "name": "Log Drain Issues",
-      "status": "resolved",
-      "created_at": "2026-10-22T18:03:37Z",
-      "updated_at": "2026-10-22T18:50:31Z",
-      "resolved_at": "2026-10-22T18:50:31Z",
-      "impact": "minor",
-      "page_id": "01KJZVWMNKKQM1MY9H5QWY34VG",
-      "incident_updates": [
-        {
-          "id": "01M5JF6NWY2Y26BD72EK74Y1XM",
-          "body": "This issue is now resolved.",
-          "created_at": "2026-10-22T18:50:31Z",
-          "display_at": "2026-10-22T18:50:31Z",
-          "incident_id": "01M5JCGSKAHFMP1Y4YK2QJMGHH",
-          "status": "resolved",
-          "updated_at": "2026-10-22T18:50:31Z"
-        },
-        {
-          "id": "01M5JDKQ5K2W6H60N3NMGB1GYC",
-          "body": "The rollback has restored log drains to normal operation. We will monitor for continued functionality.",
-          "created_at": "2026-10-22T18:22:41Z",
-          "display_at": "2026-10-22T18:22:41Z",
-          "incident_id": "01M5JCGSKAHFMP1Y4YK2QJMGHH",
-          "status": "monitoring",
-          "updated_at": "2026-10-22T18:22:41Z"
-        },
-        {
-          "id": "01M5JCGSKAMA6TQP6114CSVKPX",
-          "body": "Customers using log drains in some regions may be missing some routed logs for a subset of components. We've rolled back changes and are continuing to investigate.",
-          "created_at": "2026-10-22T18:03:37Z",
-          "display_at": "2026-10-22T18:03:37Z",
-          "incident_id": "01M5JCGSKAHFMP1Y4YK2QJMGHH",
-          "status": "investigating",
-          "updated_at": "2026-10-22T18:03:37Z"
         }
       ]
     }
