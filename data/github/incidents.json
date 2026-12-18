@@ -4,9 +4,39 @@
     "name": "GitHub",
     "url": "https://www.githubstatus.com",
     "time_zone": "Etc/UTC",
-    "updated_at": "2026-12-18T18:19:32.756Z"
+    "updated_at": "2026-12-18T21:29:06.454Z"
   },
   "incidents": [
+    {
+      "id": "clgx3d626whl",
+      "name": "Incident with GitHub services",
+      "status": "resolved",
+      "created_at": "2026-12-18T20:30:00.000Z",
+      "updated_at": "2026-12-18T20:39:28.843Z",
+      "monitoring_at": null,
+      "resolved_at": "2026-12-18T20:30:00.000Z",
+      "impact": "none",
+      "shortlink": "https://stspg.io/jt93n27lr5hb",
+      "started_at": "2026-12-18T20:39:28.778Z",
+      "page_id": "kctbh9vrtdwd",
+      "incident_updates": [
+        {
+          "id": "pjht6nspplmr",
+          "status": "resolved",
+          "body": "On December 18, starting around 19:55 UTC, some users may have encountered errors when pushing commits or using Git Large File Storage (LFS). The errors followed a network infrastructure change we made to curb abusive traffic. Error rates fell as we rolled back the change, and the rollback was complete at approximately 20:13 UTC.",
+          "incident_id": "clgx3d626whl",
+          "created_at": "2026-12-18T20:39:28.835Z",
+          "updated_at": "2026-12-18T20:39:28.835Z",
+          "display_at": "2026-12-18T20:30:00.000Z",
+          "affected_components": null,
+          "deliver_notifications": false,
+          "custom_tweet": null,
+          "tweet_id": null
+        }
+      ],
+      "components": [],
+      "reminder_intervals": null
+    },
     {
       "id": "0vblkkm11jp4",
       "name": "Incident with GitHub Services",
@@ -42,7 +72,7 @@
       "name": "Disruption with some GitHub services due to Docker outage",
       "status": "resolved",
       "created_at": "2026-12-16T21:05:45.256Z",
-      "updated_at": "2026-12-16T21:48:33.920Z",
+      "updated_at": "2026-12-18T21:06:05.270Z",
       "monitoring_at": "2026-12-16T21:41:35.701Z",
       "resolved_at": "2026-12-16T21:48:33.892Z",
       "impact": "minor",
@@ -53,10 +83,10 @@
         {
           "id": "cpmxwg6g3mcb",
           "status": "resolved",
-          "body": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+          "body": "On December 16, 2026, from approximately 20:16 to 21:22 UTC, Docker operations on GitHub-hosted runners failed at an elevated rate. During this period, an average of 22% of Docker action steps failed to pull images from Docker Hub.<br /><br />An authentication issue affected image pulls from public Docker Hub repositories. Pulls from private repositories and workflows on self-hosted runners were unaffected.<br /><br />We resolved the authentication issue at 21:17 UTC, and image pull failure rates returned to normal by 21:22 UTC.<br /><br />To reduce the likelihood and impact of similar incidents, we are strengthening how GitHub-hosted runners authenticate with Docker Hub and improving how quickly we detect, escalate, and mitigate these failures.",
           "incident_id": "d3qyz0m9fr1n",
           "created_at": "2026-12-16T21:48:33.892Z",
-          "updated_at": "2026-12-16T21:48:33.892Z",
+          "updated_at": "2026-12-18T21:06:05.264Z",
           "display_at": "2026-12-16T21:48:33.892Z",
           "affected_components": null,
           "deliver_notifications": true,
@@ -10169,101 +10199,6 @@
           "only_show_if_degraded": false
         }
       ],
-      "reminder_intervals": null
-    },
-    {
-      "id": "rn76zdy367m2",
-      "name": "Disruption with Copilot Cloud services",
-      "status": "resolved",
-      "created_at": "2026-10-29T10:19:55.318Z",
-      "updated_at": "2026-11-04T18:36:25.185Z",
-      "monitoring_at": "2026-10-29T12:33:32.177Z",
-      "resolved_at": "2026-10-29T12:49:52.145Z",
-      "impact": "minor",
-      "shortlink": "https://stspg.io/22p3vp78z20q",
-      "started_at": "2026-10-29T10:19:55.313Z",
-      "page_id": "kctbh9vrtdwd",
-      "incident_updates": [
-        {
-          "id": "z3gdmb1h9414",
-          "status": "resolved",
-          "body": "On October 29, 2026, between 05:50 UTC and 12:40 UTC, Copilot agent sessions on GitHub.com and in VS Code were degraded. Live session updates often failed to load, and on average 2.14% of requests to the agent sessions service failed, with a peak of 8.61%. For about 10 minutes around 09:20 UTC, up to 40% of requests to list or create agent sessions failed. Copilot Chat on GitHub.com showed degraded agent session features during this time. The issue occurred when a large increase in task-list requests from a client experiment overloaded the cache that supports the agent sessions service. We mitigated the impact by increasing cache capacity, reducing nonessential load on the cache, and disabling the client experiment. We are moving rate limiting to separate infrastructure, reducing client polling, and improving our alerting so we can detect and respond to this type of overload faster.",
-          "incident_id": "rn76zdy367m2",
-          "created_at": "2026-10-29T12:49:52.145Z",
-          "updated_at": "2026-11-04T18:36:25.181Z",
-          "display_at": "2026-10-29T12:49:52.145Z",
-          "affected_components": null,
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "rq3bj6zldxk4",
-          "status": "monitoring",
-          "body": "The degradation has been mitigated. We are monitoring to ensure stability.",
-          "incident_id": "rn76zdy367m2",
-          "created_at": "2026-10-29T12:33:32.177Z",
-          "updated_at": "2026-10-29T12:33:32.177Z",
-          "display_at": "2026-10-29T12:33:32.177Z",
-          "affected_components": null,
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "scqjyw9jwkl7",
-          "status": "investigating",
-          "body": "We continue to experience failure rates of 1-2% and increased latency on our agent sessions service, including creating and listing sessions. This can impact cloud based agent sessions on web, mobile, VS Code, CLI and the GitHub Copilot app. We are actively applying mitigations and monitoring for recovery.",
-          "incident_id": "rn76zdy367m2",
-          "created_at": "2026-10-29T11:37:53.430Z",
-          "updated_at": "2026-10-29T11:37:53.430Z",
-          "display_at": "2026-10-29T11:37:53.430Z",
-          "affected_components": null,
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "s6p73mbnr23j",
-          "status": "investigating",
-          "body": "We continue to experience failure rates of 1-2% and increased latency on our agent sessions service, including creating and listing sessions. This can impact cloud based agent sessions on web, mobile, VS Code, CLI and the GitHub Copilot app.",
-          "incident_id": "rn76zdy367m2",
-          "created_at": "2026-10-29T11:01:07.990Z",
-          "updated_at": "2026-10-29T11:01:07.990Z",
-          "display_at": "2026-10-29T11:01:07.990Z",
-          "affected_components": null,
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "3fhtq14nkf22",
-          "status": "investigating",
-          "body": "We are experiencing increased failures and latency on our agent sessions service, including creating and listing sessions. This can impact cloud based agent sessions on web, mobile, VS Code, CLI and the GitHub Copilot app.",
-          "incident_id": "rn76zdy367m2",
-          "created_at": "2026-10-29T10:22:18.212Z",
-          "updated_at": "2026-10-29T10:22:18.212Z",
-          "display_at": "2026-10-29T10:22:18.212Z",
-          "affected_components": null,
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "x2kzr3073dln",
-          "status": "investigating",
-          "body": "We are investigating reports of impacted performance for some GitHub services.",
-          "incident_id": "rn76zdy367m2",
-          "created_at": "2026-10-29T10:19:55.374Z",
-          "updated_at": "2026-10-29T10:19:55.374Z",
-          "display_at": "2026-10-29T10:19:55.374Z",
-          "affected_components": null,
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        }
-      ],
-      "components": [],
       "reminder_intervals": null
     }
   ]
