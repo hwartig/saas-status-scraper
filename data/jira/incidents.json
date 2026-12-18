@@ -4,7 +4,7 @@
     "name": "Jira",
     "url": "https://jira-software.status.atlassian.com",
     "time_zone": "Etc/UTC",
-    "updated_at": "2026-12-18T07:26:05.953Z"
+    "updated_at": "2026-12-18T14:18:05.632Z"
   },
   "incidents": [
     {
@@ -229,9 +229,9 @@
     {
       "id": "0vhvg1y6xg9v",
       "name": "Degraded performance in EU region",
-      "status": "resolved",
+      "status": "postmortem",
       "created_at": "2026-12-10T08:57:53.757Z",
-      "updated_at": "2026-12-11T18:25:56.296Z",
+      "updated_at": "2026-12-18T11:58:27.826Z",
       "monitoring_at": "2026-12-10T10:45:39.905Z",
       "resolved_at": "2026-12-10T11:10:02.000Z",
       "impact": "minor",
@@ -239,6 +239,19 @@
       "started_at": "2026-12-10T08:57:53.747Z",
       "page_id": "7yh3h3y0c0x1",
       "incident_updates": [
+        {
+          "id": "1pwcp6q5g7x5",
+          "status": "postmortem",
+          "body": "### **Summary**\n\nOn December 10, 2026, between 08:30 and 10:38 UTC, Atlassian customers in the EU region using Jira, Jira Service Management, Jira Product Discovery, and Customer Service Management experienced slow page loads, timeouts, and HTTP 503 errors. Forge apps and some app-related functionality in Confluence were also degraded in the same region. The event was triggered when an internal service that provides app extension data to Atlassian products was unable to add capacity as EU traffic increased, and became overloaded. Slow responses from this service then caused Jira to run out of capacity to process incoming requests. There was no change or deployment to Atlassian systems immediately preceding the incident. The incident was detected within 5 minutes by our automated monitoring systems and mitigated by correcting the scaling configuration of the overloaded service and increasing its capacity, after which Jira recovered.\n\n  \n\n### **IMPACT**\n\nThe incident occurred on December 10, 2026, between 08:30 and 10:38 UTC, and affected customers hosted in the EU central region. After Jira had recovered, rule executions and audit log entries continued to be delayed until 13:06 UTC. Product-specific impacts are listed below.\n\n  \n\n**Jira, Jira Service Management, Jira Product Discovery, and Customer Service Management**\n\nCustomers experienced slow loading, timeouts, and HTTP 503 errors across the products. These issues may have occured when viewing and editing work items, viewing boards and backlogs, using the Jira Service Management Help Center, using the Jira mobile apps, and calling the Jira REST APIs. Requests were intermittently successful throughout the incident.\n\n  \n\n**Forge apps**\n\nInteractions with Forge apps across Jira and Confluence faced intermittent failure. This included Forge app installation, App licence checks, creation of new web trigger URLs, and dynamic app module loading.\n\n  \n\n**Confluence**\n\nConfluence pages continued to load, but some Forge macros and other app modules may not have been displayed, and some apps may not have received product events. A small number of searches in Confluence did not return results from Jira.\n\n  \n\n**Automation**\n\nSome Automation rule executions failed during the incident. Rule executions and audit log entries continued to be delayed until 13:06 UTC, after Jira had recovered. Rule executions that are marked as failed in the audit log during this period can be re-run.\n\n  \n\n### ROOT CAUSE\n\nThe event was triggered when an internal service that provides app extension data to Atlassian products was unable to add capacity as EU traffic increased, and became overloaded, which then resulted in widespread impact to Jira.\n\nThe overloaded service had an automatic scaling configuration that was not resilient to a particular change made by our cloud infrastructure provider. In the affected region, the provider reclassified that instance family as a previous generation after a newer one became available. From that point, no instance type satisfied both conditions, and the service could no longer add servers. As traffic increased on the morning of December 10, the service was unable to scale out to meet demand and became overloaded.\n\nJira retrieves app data from this service and holds it in an in-memory cache with a short time-to-live. A defect in the locking behavior of that cache amplified the impact: while one request was waiting on a slow response to refresh the cache, other requests on the same server that needed the cache waited behind it, including requests for other customers for up to 30 seconds. This caused the servers to become overloaded with waiting requests and Jira rejected incoming traffic with HTTP 503 errors. Our automation added additional servers to Jira in response to the overload, but these did not help as they encountered the same slow downstream service and locking behaviour.\n\nOther Atlassian services that call the overloaded service directly experienced slow or failed calls of their own, which caused the Forge and Confluence impact described above. The volume of failed Automation rule executions also overloaded the database that stores the Automation audit log in the region, which is why Automation took longer to recover than Jira.\n\n  \n\n### REMEDIAL ACTIONS PLAN & NEXT STEPS\n\nThe incident was mitigated by updating the scaling configuration of the overloaded service so that it could launch servers again, and by temporarily increasing its capacity well above normal levels. Jira recovered within approximately 15 minutes of this change.\n\n  \n\nWe know that outages impact your productivity. We are prioritizing the following improvement actions to help avoid repeating this type of incident:\n\n  \n\n-   **Strengthen scaling configuration safeguards:** We have corrected the scaling configuration of the affected service, and reviewed and corrected all of other services that had similar configuration. We have also updated our deployment platform to reject this configuration, so that it cannot be introduced again.\n-   **Refine detections for when a service is unable to scale:** We are refining default alerting for all services that notifies the owning team when a service fails to launch new servers or is running below the capacity it has requested, so that the condition is detected before the capacity is needed.\n-   **Fix the caching behavior in Jira:** We are changing how Jira loads app data so that Jira is resilient to an outage or slow downstream system by caching the data both in-memory and in a shared external cache. We are also correcting the locking behaviour in the cache, so that loading data for a single key does not block reads or loads of other keys.\n-   **Improve resilience to slow dependencies:** We are isolating calls from Jira to this service with mechanisms that react to slow responses, and limits on how many requests can wait on it at one time. Jira will also continue to serve previously retrieved app data when the service is slow or unavailable. In addition, we are adding load shedding to the service itself so that it fails quickly when overloaded instead of responding slowly.\n\n  \n\nWe apologize to customers whose services were impacted during this incident; we are taking immediate steps to improve the platform’s performance and availability.\n\n  \n\nThanks,\n\nAtlassian Customer Support",
+          "incident_id": "0vhvg1y6xg9v",
+          "created_at": "2026-12-18T11:58:24.096Z",
+          "updated_at": "2026-12-18T11:58:27.820Z",
+          "display_at": null,
+          "affected_components": null,
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
         {
           "id": "d5mxk7sv6qyv",
           "status": "resolved",
