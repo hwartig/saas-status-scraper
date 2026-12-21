@@ -4,9 +4,82 @@
     "name": "Vercel",
     "url": "https://www.vercel-status.com",
     "time_zone": "Etc/UTC",
-    "updated_at": "2026-12-21T07:19:31.739Z"
+    "updated_at": "2026-12-21T14:23:16.556Z"
   },
   "incidents": [
+    {
+      "id": "zg1kbyd1497s",
+      "name": "Elevated latency and errors in the Blob API in Washington (iad1)",
+      "status": "resolved",
+      "created_at": "2026-12-21T13:38:05.466Z",
+      "updated_at": "2026-12-21T13:52:16.707Z",
+      "monitoring_at": "2026-12-21T13:38:05.534Z",
+      "resolved_at": "2026-12-21T13:52:16.683Z",
+      "impact": "minor",
+      "shortlink": "https://stspg.io/dgfx36qnw3x5",
+      "started_at": "2026-12-21T13:38:05.455Z",
+      "page_id": "lvglq8h0mdyh",
+      "incident_updates": [
+        {
+          "id": "fntssp2r84rq",
+          "status": "resolved",
+          "body": "This incident has been resolved.",
+          "incident_id": "zg1kbyd1497s",
+          "created_at": "2026-12-21T13:52:16.683Z",
+          "updated_at": "2026-12-21T13:52:16.683Z",
+          "display_at": "2026-12-21T13:52:16.683Z",
+          "affected_components": [
+            {
+              "code": "jhhn5y2phjx8",
+              "name": "Storage - Blob",
+              "old_status": "operational",
+              "new_status": "operational"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
+        {
+          "id": "w3ftjx6c65q7",
+          "status": "monitoring",
+          "body": "On December 21, 2026, from 10:00 to 13:00 UTC, some customers experienced elevated latency and errors when using the Vercel Blob API in Washington (iad1). Error rates have recovered, and we are monitoring the situation.",
+          "incident_id": "zg1kbyd1497s",
+          "created_at": "2026-12-21T13:38:05.534Z",
+          "updated_at": "2026-12-21T13:38:05.534Z",
+          "display_at": "2026-12-21T13:38:05.534Z",
+          "affected_components": [
+            {
+              "code": "jhhn5y2phjx8",
+              "name": "Storage - Blob",
+              "old_status": "operational",
+              "new_status": "operational"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        }
+      ],
+      "components": [
+        {
+          "id": "jhhn5y2phjx8",
+          "name": "Blob",
+          "status": "operational",
+          "created_at": "2023-05-01T16:00:16.328Z",
+          "updated_at": "2026-11-10T21:10:34.158Z",
+          "position": 1,
+          "description": null,
+          "showcase": true,
+          "start_date": "2023-05-01",
+          "group_id": "0vb8zskdvjkm",
+          "page_id": "lvglq8h0mdyh",
+          "group": false,
+          "only_show_if_degraded": false
+        }
+      ],
+      "reminder_intervals": null
+    },
     {
       "id": "lvsvjh9pl9wm",
       "name": "Elevated CDN request and function errors",
@@ -6294,59 +6367,6 @@
           "created_at": "2020-04-22T16:42:59.868Z",
           "updated_at": "2026-06-23T23:34:35.820Z",
           "position": 11,
-          "description": null,
-          "showcase": true,
-          "start_date": null,
-          "group_id": null,
-          "page_id": "lvglq8h0mdyh",
-          "group": false,
-          "only_show_if_degraded": false
-        }
-      ],
-      "reminder_intervals": null
-    },
-    {
-      "id": "3h7jsmmrljwt",
-      "name": "Resolved: Elevated ERR_STREAM_PREMATURE_CLOSE errors in Vercel Functions",
-      "status": "resolved",
-      "created_at": "2026-06-19T17:54:16.000Z",
-      "updated_at": "2026-06-19T17:59:13.337Z",
-      "monitoring_at": null,
-      "resolved_at": "2026-06-19T17:54:16.000Z",
-      "impact": "none",
-      "shortlink": "https://stspg.io/clqq0f551l8m",
-      "started_at": "2026-06-19T17:54:16.000Z",
-      "page_id": "lvglq8h0mdyh",
-      "incident_updates": [
-        {
-          "id": "y50tvvrjhzg3",
-          "status": "resolved",
-          "body": "Between Jun 19 09:09 and 16:16 UTC, a subset of Vercel Functions using node-fetch@2 may have experienced intermittent invocation errors that surfaced as ERR_STREAM_PREMATURE_CLOSE.\n\nAs part of Node.js June 2026 security releases, we began rolling out new Node.js versions. Those versions contain an upstream regression that breaks response streaming for node-fetch@2, which caused the errors https://github.com/nodejs/node/issues/63989\n\nWe have resolved the issue by reverting to the previous Node.js version. No action is required — affected functions are now operating normally. We will re-land the Node.js upgrade once the upstream issue is fixed.",
-          "incident_id": "3h7jsmmrljwt",
-          "created_at": "2026-06-19T17:54:16.112Z",
-          "updated_at": "2026-06-19T17:59:13.334Z",
-          "display_at": "2026-06-19T17:54:16.000Z",
-          "affected_components": [
-            {
-              "code": "kgcsn9c73xzf",
-              "name": "Functions",
-              "old_status": "operational",
-              "new_status": "operational"
-            }
-          ],
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        }
-      ],
-      "components": [
-        {
-          "id": "kgcsn9c73xzf",
-          "name": "Functions",
-          "status": "operational",
-          "created_at": "2020-04-23T06:52:31.365Z",
-          "updated_at": "2026-08-20T18:34:00.681Z",
-          "position": 13,
           "description": null,
           "showcase": true,
           "start_date": null,
