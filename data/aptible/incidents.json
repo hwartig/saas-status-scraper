@@ -4,9 +4,62 @@
     "name": "Aptible",
     "url": "https://status.aptible.com",
     "time_zone": "America/New_York",
-    "updated_at": "2026-12-20T16:59:12.299-05:00"
+    "updated_at": "2026-12-20T20:20:27.367-05:00"
   },
   "incidents": [
+    {
+      "id": "vjtbcvm5hbx5",
+      "name": "Unintended App and Database Restarts",
+      "status": "resolved",
+      "created_at": "2026-12-20T20:13:45.974-05:00",
+      "updated_at": "2026-12-20T20:13:46.036-05:00",
+      "monitoring_at": null,
+      "resolved_at": "2026-12-20T20:13:46.028-05:00",
+      "impact": "none",
+      "shortlink": "https://stspg.io/s6nbvgh99xm7",
+      "started_at": "2026-12-20T20:13:45.970-05:00",
+      "page_id": "fmwgqnbnbc4r",
+      "incident_updates": [
+        {
+          "id": "mh0rhm64r25n",
+          "status": "resolved",
+          "body": "On December 20, 2026, Aptible unintentionally restarted some apps and databases that were already included in the upcoming Dedicated Stack Restarts maintenance. This was an error on our side. Those restarts ran during the grace period, ahead of the scheduled maintenance window.\n\nThe unintended restarts ran from 5:08 PM EST to 7:21 PM EST on December 20, 2026 (22:08 UTC to 00:21 UTC).\n\nApps configured for zero-downtime releases were released that way. Other apps configured for zero-overlap, and databases, may have seen a brief downtime during the restart.\n\nWe are sorry for the disruption, and for restarting resources before you could do so on your own schedule.\n\nScheduled maintenance still in effect\n\nThe Dedicated Stack Restarts maintenance is still scheduled and still in effect: https://status.aptible.com/incidents/m9r9hqqr04zf\n\nThat notice remains the plan for December 22, 20:00 EST through December 23, 00:00 EST. You can still restart or scale affected apps and databases yourself before that window. Resources that have already been restarted, including those restarted unintentionally today, will not be restarted again by Aptible for this maintenance.\n\nCheck remaining maintenance\n\nTo see which apps and databases still need a maintenance restart, these Aptible CLI commands can be used:\n\naptible maintenance:apps\naptible maintenance:dbs\n\nIf nothing still needs a restart, those commands print:\n\nNo apps require maintenance restarts.\nNo databases require maintenance restarts.\n\nThese commands list every resource with pending maintenance that your user can read, so they need at least read access. An Account Owner, Aptible Deploy Owner, or any user with access to all environments is the most reliable person to run them.",
+          "incident_id": "vjtbcvm5hbx5",
+          "created_at": "2026-12-20T20:13:46.028-05:00",
+          "updated_at": "2026-12-20T20:13:46.028-05:00",
+          "display_at": "2026-12-20T20:13:46.028-05:00",
+          "affected_components": [
+            {
+              "code": "3f2df1dmxn4b",
+              "name": "Aptible Deploy",
+              "old_status": "operational",
+              "new_status": "operational"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        }
+      ],
+      "components": [
+        {
+          "id": "3f2df1dmxn4b",
+          "name": "Aptible Deploy",
+          "status": "operational",
+          "created_at": "2017-07-25T12:40:40.556-04:00",
+          "updated_at": "2026-12-20T16:00:07.456-05:00",
+          "position": 7,
+          "description": null,
+          "showcase": true,
+          "start_date": null,
+          "group_id": null,
+          "page_id": "fmwgqnbnbc4r",
+          "group": false,
+          "only_show_if_degraded": false
+        }
+      ],
+      "reminder_intervals": null
+    },
     {
       "id": "qkmv9ylmnshb",
       "name": "Java vulnerability CVE-2026-114938 - customer action may be required",
@@ -3790,62 +3843,6 @@
           "only_show_if_degraded": false
         }
       ],
-      "reminder_intervals": null
-    },
-    {
-      "id": "kfb09wg72515",
-      "name": "Quay.io Registry Issues",
-      "status": "resolved",
-      "created_at": "2023-11-14T16:29:39.092-05:00",
-      "updated_at": "2023-11-14T19:27:16.853-05:00",
-      "monitoring_at": "2023-11-14T16:45:24.779-05:00",
-      "resolved_at": "2023-11-14T19:27:16.833-05:00",
-      "impact": "none",
-      "shortlink": "https://stspg.io/s00sdng5431v",
-      "started_at": "2023-11-14T16:29:39.085-05:00",
-      "page_id": "fmwgqnbnbc4r",
-      "incident_updates": [
-        {
-          "id": "tk1346dc30jb",
-          "status": "resolved",
-          "body": "Quay is reporting that this incident has been resolved.",
-          "incident_id": "kfb09wg72515",
-          "created_at": "2023-11-14T19:27:16.833-05:00",
-          "updated_at": "2023-11-14T19:27:16.833-05:00",
-          "display_at": "2023-11-14T19:27:16.833-05:00",
-          "affected_components": null,
-          "deliver_notifications": false,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "jrszt1j7jwzh",
-          "status": "monitoring",
-          "body": "We have failed over to our secondary registry provider and are monitoring ongoing status.",
-          "incident_id": "kfb09wg72515",
-          "created_at": "2023-11-14T16:45:24.779-05:00",
-          "updated_at": "2023-11-14T16:45:25.449-05:00",
-          "display_at": "2023-11-14T16:45:24.779-05:00",
-          "affected_components": null,
-          "deliver_notifications": false,
-          "custom_tweet": null,
-          "tweet_id": 1724544086345138611
-        },
-        {
-          "id": "2vsytj6tkc86",
-          "status": "identified",
-          "body": "We have identified an issue with our primary upstream registry provider which is impacting some Aptible Deploy operations. Our team is in the process of failing over to our backup provider and will update this incident when this has been completed.",
-          "incident_id": "kfb09wg72515",
-          "created_at": "2023-11-14T16:29:39.141-05:00",
-          "updated_at": "2023-11-14T16:29:39.593-05:00",
-          "display_at": "2023-11-14T16:29:39.141-05:00",
-          "affected_components": null,
-          "deliver_notifications": false,
-          "custom_tweet": null,
-          "tweet_id": 1724540119057944801
-        }
-      ],
-      "components": [],
       "reminder_intervals": null
     }
   ]
