@@ -3,9 +3,30 @@
     "id": "01KJZVWMNKKQM1MY9H5QWY34VG",
     "name": "Supabase",
     "url": "https://status.supabase.com/",
-    "updated_at": "2026-12-22T01:21:39Z"
+    "updated_at": "2026-12-22T04:35:00Z"
   },
   "incidents": [
+    {
+      "id": "01MAE65WTDXSWXZQQA46GAQ68N",
+      "name": "Project restarts due to backend disk updates",
+      "status": "resolved",
+      "created_at": "2026-12-22T06:14:20Z",
+      "updated_at": "2026-12-22T06:18:38Z",
+      "resolved_at": "2026-12-22T04:35:00Z",
+      "impact": "none",
+      "page_id": "01KJZVWMNKKQM1MY9H5QWY34VG",
+      "incident_updates": [
+        {
+          "id": "01MAE6DSH9TD0X17ZFV0BXZE87",
+          "body": "Between 04:35 and 05:35 UTC Dec 22nd 2026, we rolled out a routine update to the software that manages our customer databases. \n\nAs the update reached each region, it restarted a large number of projects. This change was rolled out to 'Supabase for Platform' projects only, Free, Pro and Team Customer Projects were not affected. \n\nImpacted projects on apse-1, apne-1, euc-1, euw-1, use-1 and use-2 were briefly unavailable while they restarted. The impact has since recovered and we are reviewing the cause of the unexpected re-starts.",
+          "created_at": "2026-12-22T06:18:39Z",
+          "display_at": "2026-12-22T04:35:00Z",
+          "incident_id": "01MAE65WTDXSWXZQQA46GAQ68N",
+          "status": "resolved",
+          "updated_at": "2026-12-22T06:18:39Z"
+        }
+      ]
+    },
     {
       "id": "01MADDZVT7FS53SH76SJTJAW3G",
       "name": "GitHub preview branches stuck at configure",
@@ -1065,63 +1086,6 @@
           "incident_id": "01M6JARR0HG39EDQ8VZEKV69M4",
           "status": "monitoring",
           "updated_at": "2026-11-04T03:48:42Z"
-        }
-      ]
-    },
-    {
-      "id": "01M6FW7DHCPTKZK7J5MDGGDHGR",
-      "name": "Management API Postgres config updates overwriting previous updates",
-      "status": "resolved",
-      "created_at": "2026-11-03T04:56:05Z",
-      "updated_at": "2026-11-03T07:04:25Z",
-      "resolved_at": "2026-11-03T07:04:25Z",
-      "impact": "none",
-      "page_id": "01KJZVWMNKKQM1MY9H5QWY34VG",
-      "incident_updates": [
-        {
-          "id": "01M6G3JC9E2VBRC25SVMB5B2EW",
-          "body": "Connection Logging feature is working fine for all customers now.",
-          "created_at": "2026-11-03T07:04:25Z",
-          "display_at": "2026-11-03T07:04:25Z",
-          "incident_id": "01M6FW7DHCPTKZK7J5MDGGDHGR",
-          "status": "resolved",
-          "updated_at": "2026-11-03T07:04:25Z"
-        },
-        {
-          "id": "01M6G19DBNGYFM8DKDYARQ9FW4",
-          "body": "A fix has been deployed, and the Connection Logging setting that was temporarily disabled on the dashboard is available again.",
-          "created_at": "2026-11-03T06:24:34Z",
-          "display_at": "2026-11-03T06:24:34Z",
-          "incident_id": "01M6FW7DHCPTKZK7J5MDGGDHGR",
-          "status": "monitoring",
-          "updated_at": "2026-11-03T06:24:34Z"
-        },
-        {
-          "id": "01M6G0WSENH1KH92YX37CNGQWA",
-          "body": "We have identified the cause and are deploying a fix. The dashboard setting that was temporarily disabled will soon be enabled again.",
-          "created_at": "2026-11-03T06:17:40Z",
-          "display_at": "2026-11-03T06:17:40Z",
-          "incident_id": "01M6FW7DHCPTKZK7J5MDGGDHGR",
-          "status": "monitoring",
-          "updated_at": "2026-11-03T06:17:40Z"
-        },
-        {
-          "id": "01M6FXCJQW4YWVKSV68P31JZQY",
-          "body": "We are actively correcting an issue with the Management API: \n\n• Postgres Config changes only save the latest values sent. Past changes are being overwritten\n\n For now, we have disabled making certain Postgres config changes on the dashboard until the issue is resolved.",
-          "created_at": "2026-11-03T05:16:23Z",
-          "display_at": "2026-11-03T05:16:23Z",
-          "incident_id": "01M6FW7DHCPTKZK7J5MDGGDHGR",
-          "status": "investigating",
-          "updated_at": "2026-11-03T05:16:23Z"
-        },
-        {
-          "id": "01M6FW7DHCE85358J790J5HJ1H",
-          "body": "We are actively correcting an issue with the Management API: \n\n• Postgres Config changes only save the latest values sent, past changes are not being saved\n\nFor now please refrain from not making any Postgres Config changes via the [Management API](https://supabase.com/docs/reference/api/introduction) or in the [Database Settings Dashboard](https://supabase.com/dashboard/project/\\_/database/settings)",
-          "created_at": "2026-11-03T04:56:05Z",
-          "display_at": "2026-11-03T04:56:05Z",
-          "incident_id": "01M6FW7DHCPTKZK7J5MDGGDHGR",
-          "status": "investigating",
-          "updated_at": "2026-11-03T04:56:05Z"
         }
       ]
     }
