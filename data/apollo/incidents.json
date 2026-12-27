@@ -3,9 +3,48 @@
     "id": "01JP7XTY7X5FN8960B9XM5EXHT",
     "name": "Apollo Graph",
     "url": "https://status.apollographql.com/",
-    "updated_at": "2026-12-10T15:22:48Z"
+    "updated_at": "2026-12-27T13:39:47Z"
   },
   "incidents": [
+    {
+      "id": "01MAVP32X3ZECX1F9ETRZXNWHN",
+      "name": "Google Cloud disruption in us-central1: delayed and missing metrics",
+      "status": "resolved",
+      "created_at": "2026-12-27T12:02:32Z",
+      "updated_at": "2026-12-27T13:39:47Z",
+      "resolved_at": "2026-12-27T13:39:47Z",
+      "impact": "minor",
+      "page_id": "01JP7XTY7X5FN8960B9XM5EXHT",
+      "incident_updates": [
+        {
+          "id": "01MAVVN2FCE9C2X5111MTFMVT0",
+          "body": "The affected GraphOS services have recovered, and we are resolving this incident. Some metrics data was lost.\n\n\n- Metrics ingestion: between about 10:55 and 11:25 UTC (4:55 and 5:25 AM CT) on December 27, some usage reports failed and their metrics were lost. Metrics in Studio may be inaccurate for this period.\n- Datadog forwarding: some metrics for this period are missing or lower than actual.\n- Traces: processing was delayed by up to about 26 minutes and has caught up. Some traces may also have been lost.\n- Notifications: some Slack performance alerts were not sent and will not be sent later.\n- Graph artifacts: delivery was delayed by up to about 12 minutes and has caught up. No graph artifact data is missing.\n- Schema publishes and checks: some were slow, and a small number of publishes failed. If a publish failed or a check timed out in CI, check its result in Studio and retry if needed.\n\n\nGoogle Cloud is still monitoring its us-central1-a power disruption. Our services are stable, and we will post a new incident if they are affected again.",
+          "created_at": "2026-12-27T13:39:47Z",
+          "display_at": "2026-12-27T13:39:47Z",
+          "incident_id": "01MAVP32X3ZECX1F9ETRZXNWHN",
+          "status": "resolved",
+          "updated_at": "2026-12-27T13:39:48Z"
+        },
+        {
+          "id": "01MAVRJ6CH3J2SJA0GB8ZAX9JW",
+          "body": "On December 27, starting around 10:55 UTC (4:55 AM CT), a Google Cloud issue affected some GraphOS services.\n\n\n- Metrics ingestion, Datadog forwarding and traces: processing was delayed. We are still assessing whether any data for this period is missing.\n- Graph artifacts: delivery was delayed by up to about 12 minutes and has caught up. No graph artifact data is missing.\n- Schema publishes and checks: some were slow, and a small number of publishes failed. If a publish failed or a check timed out in CI, check its result in Studio and retry if needed.\n- Notifications: some performance alerts may have been delayed.\n\n\nThese services have recovered. Google Cloud reported a power disruption in its us-central1-a zone starting at 10:55 UTC (4:55 AM CT). We are continuing to monitor. See <https://status.cloud.google.com/> for Google's updates.",
+          "created_at": "2026-12-27T12:45:47Z",
+          "display_at": "2026-12-27T12:45:47Z",
+          "incident_id": "01MAVP32X3ZECX1F9ETRZXNWHN",
+          "status": "monitoring",
+          "updated_at": "2026-12-27T12:45:48Z"
+        },
+        {
+          "id": "01MAVP32Y21MNW0P1NVQ58XRX2",
+          "body": "We are aware of an issue on Google Cloud Platform (GCP) starting around 10:55 UTC (4:55 AM CT) on December 27. We are assessing any impact to GraphOS services and will share more in our next update. See <https://status.cloud.google.com/> for GCP's updates.",
+          "created_at": "2026-12-27T12:02:33Z",
+          "display_at": "2026-12-27T12:02:33Z",
+          "incident_id": "01MAVP32X3ZECX1F9ETRZXNWHN",
+          "status": "investigating",
+          "updated_at": "2026-12-27T12:02:33Z"
+        }
+      ]
+    },
     {
       "id": "01M9G63GMVBV2VHDH22RFTC11H",
       "name": "Uplink - delayed propagation of graph API Key and graph changes",
@@ -1081,45 +1120,6 @@
           "created_at": "2025-10-20T21:06:09Z",
           "display_at": "2025-10-20T20:42:24Z",
           "incident_id": "01K81Q37NEB3XKXVD4XY4057CV",
-          "status": "investigating",
-          "updated_at": "2026-03-09T20:05:26Z"
-        }
-      ]
-    },
-    {
-      "id": "01K80AYHNEMTBSJTE768919S3K",
-      "name": "AWS us-east-1 Outage Impacting Multiple Apollo Services",
-      "status": "resolved",
-      "created_at": "2025-10-20T08:14:38Z",
-      "updated_at": "2026-03-12T18:29:39Z",
-      "resolved_at": "2025-10-20T10:39:12Z",
-      "impact": "major",
-      "page_id": "01JP7XTY7X5FN8960B9XM5EXHT",
-      "incident_updates": [
-        {
-          "id": "01K80MSQ1YRH0S1K6Y4H6J00NA",
-          "body": "As a result of the AWS us-east-1 system recovery, our own systems have also recovered, including AWS Uplink and AWS-hosted Cloud Routers.  At this time we will mark this issue as Resolved, though we will continue to monitor for any possible reoccurrence.\n\nAs noted in a previous update, the default configuration for Apollo Router and Apollo Gateway deployments is to roam between Google Cloud Platform (GCP) and Amazon Web Services (AWS) endpoints in the event that one or the other is available.  If you have changed your configuration to rely on merely one provider, we recommend considering a configuration with fallback redundancy.  Please contact support if you need assistance with this configuration.\n\nAdditionally, our support systems have recovered and we believe any issues opened during the AWS incident have been received by our support teams.  If you believe your issue has not been received, please feel free to reach out to our support team again.",
-          "created_at": "2025-10-20T11:06:45Z",
-          "display_at": "2025-10-20T10:39:12Z",
-          "incident_id": "01K80AYHNEMTBSJTE768919S3K",
-          "status": "resolved",
-          "updated_at": "2026-03-09T20:05:26Z"
-        },
-        {
-          "id": "01K80GEKGAB0S7KCDZVVH3J6ZY",
-          "body": "AWS is reporting signs of recovery on their status page and we are seeing recovery in several of our triggered monitors for systems which rely on AWS, however, we continue to monitor the overall situation as AWS processes a backlog of events in us-east-1.\n\nAs noted in the previous update, on-premise/self-hosted routers would only be impacted if their default configuration to roam between AWS and GCP has been changed to only rely on AWS. \n\nAnecdotally, we are seeing various non-Apollo systems regain previously unavailable functionality.\n\nAWS has suggested additional updates will occur within the next 30 minutes and we will update our own system statuses when we are confident they are fully recovered.\n\nThanks for your patience during the matter and thank you for the AWS teams working toward full recovery.",
-          "created_at": "2025-10-20T09:50:47Z",
-          "display_at": "2025-10-20T09:50:46Z",
-          "incident_id": "01K80AYHNEMTBSJTE768919S3K",
-          "status": "monitoring",
-          "updated_at": "2026-03-09T20:05:26Z"
-        },
-        {
-          "id": "01K80AYHNE1C49MV2MVJWPSXYM",
-          "body": "Outage in AWS us-east-1 is impacting multiple Apollo products including Uplink (AWS), Cloud Routers and customer's ability to open supports tickets. \n\nBy default Routers are configured to use GCP and AWS for Uplink, however if you have configured your router to use AWS exclusively there may be delays in schema updates, persisted queries manifests or the ability to bring new routers online, until the AWS outage is resolved.\n\nAWS Outage Link: https://health.aws.amazon.com/health/status",
-          "created_at": "2025-10-20T08:14:38Z",
-          "display_at": "2025-10-20T08:14:36Z",
-          "incident_id": "01K80AYHNEMTBSJTE768919S3K",
           "status": "investigating",
           "updated_at": "2026-03-09T20:05:26Z"
         }
