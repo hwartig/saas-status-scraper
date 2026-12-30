@@ -4,9 +4,182 @@
     "name": "GitHub",
     "url": "https://www.githubstatus.com",
     "time_zone": "Etc/UTC",
-    "updated_at": "2026-12-30T16:21:37.416Z"
+    "updated_at": "2026-12-30T23:38:05.316Z"
   },
   "incidents": [
+    {
+      "id": "7tc25rmr251l",
+      "name": "Run start delays for Actions runners",
+      "status": "investigating",
+      "created_at": "2026-12-30T20:05:27.813Z",
+      "updated_at": "2026-12-30T23:38:05.299Z",
+      "monitoring_at": null,
+      "resolved_at": null,
+      "impact": "minor",
+      "shortlink": "https://stspg.io/8nth7qgx66br",
+      "started_at": "2026-12-30T20:05:27.803Z",
+      "page_id": "kctbh9vrtdwd",
+      "incident_updates": [
+        {
+          "id": "8cqhj92rdj64",
+          "status": "investigating",
+          "body": "We’re continuing to see recovery in GitHub Actions job startup times as the queue of waiting jobs. Until the queue is cleared, some jobs may still take longer than usual to start.",
+          "incident_id": "7tc25rmr251l",
+          "created_at": "2026-12-30T23:38:05.296Z",
+          "updated_at": "2026-12-30T23:38:05.296Z",
+          "display_at": "2026-12-30T23:38:05.296Z",
+          "affected_components": [
+            {
+              "code": "br0l2tvcx85d",
+              "name": "Actions",
+              "old_status": "degraded_performance",
+              "new_status": "degraded_performance"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
+        {
+          "id": "nrgzbq9kfjwk",
+          "status": "investigating",
+          "body": "Some GitHub Actions jobs may still experience delays before runners are assigned. We are continuing to roll out a mitigation broadly and are seeing faster run starts on pods where it has been applied.",
+          "incident_id": "7tc25rmr251l",
+          "created_at": "2026-12-30T22:56:51.544Z",
+          "updated_at": "2026-12-30T22:56:51.544Z",
+          "display_at": "2026-12-30T22:56:51.544Z",
+          "affected_components": [
+            {
+              "code": "br0l2tvcx85d",
+              "name": "Actions",
+              "old_status": "degraded_performance",
+              "new_status": "degraded_performance"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
+        {
+          "id": "vp2pjm6wbgvr",
+          "status": "investigating",
+          "body": "Some GitHub Actions jobs may still experience delays before runners are assigned. We’ve successfully tested a mitigation at small scale and are rolling it out more broadly. We’re monitoring its impact as the rollout progresses.",
+          "incident_id": "7tc25rmr251l",
+          "created_at": "2026-12-30T22:21:11.150Z",
+          "updated_at": "2026-12-30T22:21:11.150Z",
+          "display_at": "2026-12-30T22:21:11.150Z",
+          "affected_components": [
+            {
+              "code": "br0l2tvcx85d",
+              "name": "Actions",
+              "old_status": "degraded_performance",
+              "new_status": "degraded_performance"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
+        {
+          "id": "c2sp5xq71847",
+          "status": "investigating",
+          "body": "We have identified a cause for the delayed GitHub Actions runner assignments and we are rolling out a mitigation.",
+          "incident_id": "7tc25rmr251l",
+          "created_at": "2026-12-30T21:27:37.747Z",
+          "updated_at": "2026-12-30T21:27:37.747Z",
+          "display_at": "2026-12-30T21:27:37.747Z",
+          "affected_components": [
+            {
+              "code": "br0l2tvcx85d",
+              "name": "Actions",
+              "old_status": "degraded_performance",
+              "new_status": "degraded_performance"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
+        {
+          "id": "g7b7hc0h3tqk",
+          "status": "investigating",
+          "body": "We are investigating similar impact to standard runners along with self-hosted and larger runners.<br /><br />Delayed runner assignments are caused by a backlog of runner update events awaiting processing. Part of the mitigation of the Actions incident earlier today increased volume of runner update events. The consumers of those events were unable to keep up with the increased event production rate until the source of the increased event production was disabled at 19:36 UTC. Consumers are slowly catching up while we continue to evaluate options to accelerate event processing for faster full mitigation.",
+          "incident_id": "7tc25rmr251l",
+          "created_at": "2026-12-30T20:53:41.118Z",
+          "updated_at": "2026-12-30T20:53:41.118Z",
+          "display_at": "2026-12-30T20:53:41.118Z",
+          "affected_components": [
+            {
+              "code": "br0l2tvcx85d",
+              "name": "Actions",
+              "old_status": "degraded_performance",
+              "new_status": "degraded_performance"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
+        {
+          "id": "y0l02hdtc884",
+          "status": "investigating",
+          "body": "We are investigating reports of run start delays for self-hosted and larger runners for Actions. We have applied a mitigation and are investigating opportunities to accelerate recovery.",
+          "incident_id": "7tc25rmr251l",
+          "created_at": "2026-12-30T20:10:16.582Z",
+          "updated_at": "2026-12-30T20:10:16.582Z",
+          "display_at": "2026-12-30T20:10:16.582Z",
+          "affected_components": [
+            {
+              "code": "br0l2tvcx85d",
+              "name": "Actions",
+              "old_status": "degraded_performance",
+              "new_status": "degraded_performance"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        },
+        {
+          "id": "pj4njf1394zd",
+          "status": "investigating",
+          "body": "We are investigating reports of degraded performance for Actions",
+          "incident_id": "7tc25rmr251l",
+          "created_at": "2026-12-30T20:05:28.026Z",
+          "updated_at": "2026-12-30T20:05:28.026Z",
+          "display_at": "2026-12-30T20:05:28.026Z",
+          "affected_components": [
+            {
+              "code": "br0l2tvcx85d",
+              "name": "Actions",
+              "old_status": "operational",
+              "new_status": "degraded_performance"
+            }
+          ],
+          "deliver_notifications": true,
+          "custom_tweet": null,
+          "tweet_id": null
+        }
+      ],
+      "components": [
+        {
+          "id": "br0l2tvcx85d",
+          "name": "Actions",
+          "status": "degraded_performance",
+          "created_at": "2019-11-13T18:02:19.432Z",
+          "updated_at": "2026-12-30T20:05:27.879Z",
+          "position": 7,
+          "description": "Workflows, Compute and Orchestration for GitHub Actions",
+          "showcase": true,
+          "start_date": null,
+          "group_id": null,
+          "page_id": "kctbh9vrtdwd",
+          "group": false,
+          "only_show_if_degraded": false
+        }
+      ],
+      "reminder_intervals": null
+    },
     {
       "id": "2cybvqg9d47d",
       "name": "Delays in Actions runner group updates",
@@ -205,9 +378,9 @@
         {
           "id": "br0l2tvcx85d",
           "name": "Actions",
-          "status": "operational",
+          "status": "degraded_performance",
           "created_at": "2019-11-13T18:02:19.432Z",
-          "updated_at": "2026-12-30T16:09:31.573Z",
+          "updated_at": "2026-12-30T20:05:27.879Z",
           "position": 7,
           "description": "Workflows, Compute and Orchestration for GitHub Actions",
           "showcase": true,
@@ -964,9 +1137,9 @@
         {
           "id": "br0l2tvcx85d",
           "name": "Actions",
-          "status": "operational",
+          "status": "degraded_performance",
           "created_at": "2019-11-13T18:02:19.432Z",
-          "updated_at": "2026-12-30T16:09:31.573Z",
+          "updated_at": "2026-12-30T20:05:27.879Z",
           "position": 7,
           "description": "Workflows, Compute and Orchestration for GitHub Actions",
           "showcase": true,
@@ -1197,9 +1370,9 @@
         {
           "id": "br0l2tvcx85d",
           "name": "Actions",
-          "status": "operational",
+          "status": "degraded_performance",
           "created_at": "2019-11-13T18:02:19.432Z",
-          "updated_at": "2026-12-30T16:09:31.573Z",
+          "updated_at": "2026-12-30T20:05:27.879Z",
           "position": 7,
           "description": "Workflows, Compute and Orchestration for GitHub Actions",
           "showcase": true,
@@ -1385,9 +1558,9 @@
         {
           "id": "br0l2tvcx85d",
           "name": "Actions",
-          "status": "operational",
+          "status": "degraded_performance",
           "created_at": "2019-11-13T18:02:19.432Z",
-          "updated_at": "2026-12-30T16:09:31.573Z",
+          "updated_at": "2026-12-30T20:05:27.879Z",
           "position": 7,
           "description": "Workflows, Compute and Orchestration for GitHub Actions",
           "showcase": true,
@@ -2285,9 +2458,9 @@
         {
           "id": "br0l2tvcx85d",
           "name": "Actions",
-          "status": "operational",
+          "status": "degraded_performance",
           "created_at": "2019-11-13T18:02:19.432Z",
-          "updated_at": "2026-12-30T16:09:31.573Z",
+          "updated_at": "2026-12-30T20:05:27.879Z",
           "position": 7,
           "description": "Workflows, Compute and Orchestration for GitHub Actions",
           "showcase": true,
@@ -2763,9 +2936,9 @@
         {
           "id": "br0l2tvcx85d",
           "name": "Actions",
-          "status": "operational",
+          "status": "degraded_performance",
           "created_at": "2019-11-13T18:02:19.432Z",
-          "updated_at": "2026-12-30T16:09:31.573Z",
+          "updated_at": "2026-12-30T20:05:27.879Z",
           "position": 7,
           "description": "Workflows, Compute and Orchestration for GitHub Actions",
           "showcase": true,
@@ -4498,9 +4671,9 @@
         {
           "id": "br0l2tvcx85d",
           "name": "Actions",
-          "status": "operational",
+          "status": "degraded_performance",
           "created_at": "2019-11-13T18:02:19.432Z",
-          "updated_at": "2026-12-30T16:09:31.573Z",
+          "updated_at": "2026-12-30T20:05:27.879Z",
           "position": 7,
           "description": "Workflows, Compute and Orchestration for GitHub Actions",
           "showcase": true,
@@ -5502,9 +5675,9 @@
         {
           "id": "br0l2tvcx85d",
           "name": "Actions",
-          "status": "operational",
+          "status": "degraded_performance",
           "created_at": "2019-11-13T18:02:19.432Z",
-          "updated_at": "2026-12-30T16:09:31.573Z",
+          "updated_at": "2026-12-30T20:05:27.879Z",
           "position": 7,
           "description": "Workflows, Compute and Orchestration for GitHub Actions",
           "showcase": true,
@@ -6462,9 +6635,9 @@
         {
           "id": "br0l2tvcx85d",
           "name": "Actions",
-          "status": "operational",
+          "status": "degraded_performance",
           "created_at": "2019-11-13T18:02:19.432Z",
-          "updated_at": "2026-12-30T16:09:31.573Z",
+          "updated_at": "2026-12-30T20:05:27.879Z",
           "position": 7,
           "description": "Workflows, Compute and Orchestration for GitHub Actions",
           "showcase": true,
@@ -6867,9 +7040,9 @@
         {
           "id": "br0l2tvcx85d",
           "name": "Actions",
-          "status": "operational",
+          "status": "degraded_performance",
           "created_at": "2019-11-13T18:02:19.432Z",
-          "updated_at": "2026-12-30T16:09:31.573Z",
+          "updated_at": "2026-12-30T20:05:27.879Z",
           "position": 7,
           "description": "Workflows, Compute and Orchestration for GitHub Actions",
           "showcase": true,
@@ -7321,9 +7494,9 @@
         {
           "id": "br0l2tvcx85d",
           "name": "Actions",
-          "status": "operational",
+          "status": "degraded_performance",
           "created_at": "2019-11-13T18:02:19.432Z",
-          "updated_at": "2026-12-30T16:09:31.573Z",
+          "updated_at": "2026-12-30T20:05:27.879Z",
           "position": 7,
           "description": "Workflows, Compute and Orchestration for GitHub Actions",
           "showcase": true,
@@ -7592,9 +7765,9 @@
         {
           "id": "br0l2tvcx85d",
           "name": "Actions",
-          "status": "operational",
+          "status": "degraded_performance",
           "created_at": "2019-11-13T18:02:19.432Z",
-          "updated_at": "2026-12-30T16:09:31.573Z",
+          "updated_at": "2026-12-30T20:05:27.879Z",
           "position": 7,
           "description": "Workflows, Compute and Orchestration for GitHub Actions",
           "showcase": true,
@@ -8223,9 +8396,9 @@
         {
           "id": "br0l2tvcx85d",
           "name": "Actions",
-          "status": "operational",
+          "status": "degraded_performance",
           "created_at": "2019-11-13T18:02:19.432Z",
-          "updated_at": "2026-12-30T16:09:31.573Z",
+          "updated_at": "2026-12-30T20:05:27.879Z",
           "position": 7,
           "description": "Workflows, Compute and Orchestration for GitHub Actions",
           "showcase": true,
@@ -8351,9 +8524,9 @@
         {
           "id": "br0l2tvcx85d",
           "name": "Actions",
-          "status": "operational",
+          "status": "degraded_performance",
           "created_at": "2019-11-13T18:02:19.432Z",
-          "updated_at": "2026-12-30T16:09:31.573Z",
+          "updated_at": "2026-12-30T20:05:27.879Z",
           "position": 7,
           "description": "Workflows, Compute and Orchestration for GitHub Actions",
           "showcase": true,
@@ -8464,9 +8637,9 @@
         {
           "id": "br0l2tvcx85d",
           "name": "Actions",
-          "status": "operational",
+          "status": "degraded_performance",
           "created_at": "2019-11-13T18:02:19.432Z",
-          "updated_at": "2026-12-30T16:09:31.573Z",
+          "updated_at": "2026-12-30T20:05:27.879Z",
           "position": 7,
           "description": "Workflows, Compute and Orchestration for GitHub Actions",
           "showcase": true,
@@ -8788,9 +8961,9 @@
         {
           "id": "br0l2tvcx85d",
           "name": "Actions",
-          "status": "operational",
+          "status": "degraded_performance",
           "created_at": "2019-11-13T18:02:19.432Z",
-          "updated_at": "2026-12-30T16:09:31.573Z",
+          "updated_at": "2026-12-30T20:05:27.879Z",
           "position": 7,
           "description": "Workflows, Compute and Orchestration for GitHub Actions",
           "showcase": true,
@@ -9262,9 +9435,9 @@
         {
           "id": "br0l2tvcx85d",
           "name": "Actions",
-          "status": "operational",
+          "status": "degraded_performance",
           "created_at": "2019-11-13T18:02:19.432Z",
-          "updated_at": "2026-12-30T16:09:31.573Z",
+          "updated_at": "2026-12-30T20:05:27.879Z",
           "position": 7,
           "description": "Workflows, Compute and Orchestration for GitHub Actions",
           "showcase": true,
@@ -9913,101 +10086,6 @@
           "only_show_if_degraded": false
         }
       ],
-      "reminder_intervals": null
-    },
-    {
-      "id": "lyyfm7j4pkgl",
-      "name": "Incident with Dependabot",
-      "status": "resolved",
-      "created_at": "2026-10-30T20:59:14.225Z",
-      "updated_at": "2026-11-04T22:04:26.394Z",
-      "monitoring_at": "2026-10-30T22:32:14.170Z",
-      "resolved_at": "2026-10-30T23:29:06.291Z",
-      "impact": "minor",
-      "shortlink": "https://stspg.io/5bh6qnzn76tk",
-      "started_at": "2026-10-30T20:59:14.215Z",
-      "page_id": "kctbh9vrtdwd",
-      "incident_updates": [
-        {
-          "id": "bplqj6jzwdnq",
-          "status": "resolved",
-          "body": "On October 30, 2026, between 20:15 and 21:56 UTC, an advisory-publication-driven fan-out caused an unexpected saturation of network connections to the Dependabot alerts datastore. During this period we observed a high rate of write failures on this datastore; users saw elevated failure rates when dismissing or resolving Dependabot alerts, as well as failures when linking Dependabot update pull requests to Dependabot security alerts.  We also observed delays in creating and updating security alerts that extended through November 2, 2026.<br /><br />The unexpected fan-out was caused by a missing job queue throttle after the queues for the fan-out work were migrated as part of system maintenance. We have restored the fan-out throttle and further isolated and throttled these processes to guard against further disruptions.",
-          "incident_id": "lyyfm7j4pkgl",
-          "created_at": "2026-10-30T23:29:06.291Z",
-          "updated_at": "2026-11-04T22:04:26.389Z",
-          "display_at": "2026-10-30T23:29:06.291Z",
-          "affected_components": null,
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "hfj0x5bpl7zs",
-          "status": "monitoring",
-          "body": "The degradation has been mitigated. We are monitoring to ensure stability.",
-          "incident_id": "lyyfm7j4pkgl",
-          "created_at": "2026-10-30T22:32:14.170Z",
-          "updated_at": "2026-10-30T22:32:14.170Z",
-          "display_at": "2026-10-30T22:32:14.170Z",
-          "affected_components": null,
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "gqlnsclyrpcz",
-          "status": "investigating",
-          "body": "We have mitigated impact and are seeing recovery. We are monitoring for full recovery.",
-          "incident_id": "lyyfm7j4pkgl",
-          "created_at": "2026-10-30T22:32:08.552Z",
-          "updated_at": "2026-10-30T22:32:08.552Z",
-          "display_at": "2026-10-30T22:32:08.552Z",
-          "affected_components": null,
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "gq8bmzvzhqb6",
-          "status": "investigating",
-          "body": "We are continuing to investigate elevated errors when viewing some Dependabot alerts. We’ll provide more updates as we learn more.",
-          "incident_id": "lyyfm7j4pkgl",
-          "created_at": "2026-10-30T21:44:52.903Z",
-          "updated_at": "2026-10-30T21:44:52.903Z",
-          "display_at": "2026-10-30T21:44:52.903Z",
-          "affected_components": null,
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "zbv97l7796bj",
-          "status": "investigating",
-          "body": "We are investigating elevated errors when viewing some Dependabot alerts.",
-          "incident_id": "lyyfm7j4pkgl",
-          "created_at": "2026-10-30T21:00:18.322Z",
-          "updated_at": "2026-10-30T21:00:18.322Z",
-          "display_at": "2026-10-30T21:00:18.322Z",
-          "affected_components": null,
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        },
-        {
-          "id": "2v508dtvymtq",
-          "status": "investigating",
-          "body": "We are investigating reports of impacted performance for some GitHub services.",
-          "incident_id": "lyyfm7j4pkgl",
-          "created_at": "2026-10-30T20:59:14.291Z",
-          "updated_at": "2026-10-30T20:59:14.291Z",
-          "display_at": "2026-10-30T20:59:14.291Z",
-          "affected_components": null,
-          "deliver_notifications": true,
-          "custom_tweet": null,
-          "tweet_id": null
-        }
-      ],
-      "components": [],
       "reminder_intervals": null
     }
   ]
